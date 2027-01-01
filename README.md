@@ -51,7 +51,32 @@ loss.backward()
 optimizer.step()
 ```
 
-This second prediction is the key. Comparing the reached point with itself would give zero error. Predicting the commands from that point can still produce a large error. The arm needs no demonstrations or gradients through the simulator. At evaluation time both networks receive the original requested point and use no exploration noise.
+The arm needs no demonstrations or gradients through the simulator. At evaluation time both networks receive the original requested point and use no exploration noise.
+
+### A worked example with one weight
+
+Suppose a network has one weight `w = 0.2` and predicts a command with `u = w × g`, where `g` is the requested distance in centimeters. For this example only, assume that one command unit moves the hand exactly 1 cm.
+
+| Step | What happens | Result |
+|---|---|---|
+| 1. Ask for 50 cm | The network predicts `0.2 × 50`. | Command **10** moves the hand **10 cm**. The original miss is **40 cm**. |
+| 2. Relabel the attempt | Treat the measured 10 cm as the goal. Compare it with the distance just traveled. | `10 − 10 = 0 cm`. This comparison alone gives no signal to change the weight. |
+| 3. Ask the network for 10 cm | Keep the weight at 0.2 and run the network again with the new input. | It predicts command **2** because `0.2 × 10 = 2`. |
+| 4. Compare commands | The first attempt already showed that command 10 worked. Compare it with the new prediction. | The prediction falls short by **8 command units**. |
+
+**The hand moved once. The network made two predictions.** The first pass and the measured movement gave us the training example `(goal = 10 cm, command = 10)`. The second pass tells us how well the network can reproduce that command. We already measured what happened, so this update needs no second physics simulation.
+
+To see the weight change, hold the recorded goal and command fixed. Use squared error and one step of gradient descent with a learning rate of 0.001.
+
+```text
+Loss              L(w) = (10w − 10)²
+Gradient       L′(0.2) = 2 × (10 × 0.2 − 10) × 10 = −160
+Updated weight   w_new = 0.2 − 0.001 × (−160) = 0.36
+```
+
+Ask for 10 cm again and the network now predicts **3.6**. The command error has dropped from **8 to 6.4**. Because this toy model shares one weight across all distances, its prediction for the original 50 cm request also changes from 10 to 18. Those are predictions. We would need another physical attempt to measure the new reach.
+
+The [actual trainer](learning.py) predicts five commands from a 3D position and updates the network with Adam. Here, command values and fingertip coordinates have different units, so keeping the executed commands alongside the measured endpoint matters.
 
 An ordinary miss can supply a precise example for a nearby goal. That helps when similar points can be reached with similar commands. There is a complication. Several different arm poses can reach the same point, and averaging their commands can miss it. The experiment measures how well the networks handle this particular arm and target distribution.
 
@@ -81,6 +106,39 @@ In the supplied runs on an NVIDIA GeForce RTX 3090, goal relabeling reached the 
 For each eligible pair, divide the original method's time by the relabeling method's time, then take the median of those ratios. Repeat with attempt counts. The first baseline ended above 80% but ran out of checkpoints to confirm three consecutive evaluations at that level. Timings include simulated training attempts and weight updates with CUDA synchronization. They exclude setup, warm-up, evaluation, rendering and file output.
 
 The two methods use different learning objectives. These results compare the complete training rules on one task. They cannot isolate the effect of replacing the target coordinates alone or predict a speedup for every neural network. See the [interactive chart](https://dlesserko.github.io/motion-workshop/report.html) or the [raw measurements](results/metrics.json).
+
+## Reusing a trajectory for multiple goals
+
+**Proposed extension.** The published arm experiment chooses one command vector for a whole reach. Its 37 recorded poses show the motion over 36 intervals. The trainer uses the endpoint of each attempt. The following idea would require a controller that can start from different states and choose actions along the way.
+
+Imagine recording one second of motion at 120 Hz. Keep one state after each physics step, giving **120 recorded states**. Also save the command applied between each pair of consecutive states. A state could include joint angles, velocities and contacts. Any later state in the same attempt can supply a goal for an earlier one.
+
+| Starting state | Goal state | Recorded commands connecting them |
+|---:|---:|---|
+| 1 | 2 | Command 1 |
+| 1 | 3 | Commands 1 and 2 |
+| 1 | 120 | Commands 1 through 119 |
+| 2 | 120 | Commands 2 through 119 |
+
+State 1 has 119 possible future goals. State 2 has 118. Continue down to state 119, which has one. With `N` recorded states, counting each forward pair once gives
+
+```text
+Pairs = (N − 1) + (N − 2) + … + 1 = N × (N − 1) / 2
+For 120 states, 120 × 119 / 2 = 7,140
+```
+
+| Recording time at 120 Hz | Recorded states | Possible start–goal pairs |
+|---:|---:|---:|
+| 1 second | 120 | 7,140 |
+| 5 seconds | 600 | 179,700 |
+| 10 seconds | 1,200 | 719,400 |
+| 60 seconds | 7,200 | 25,916,400 |
+
+Each row uses one continuous recording of the stated duration. If we also save the initial state before the first step, one second gives 121 states and 7,260 pairs.
+
+For a pair `i < j`, we could give the controller the current state at `i`, the fingertip position at `j` and the number of steps remaining, `j − i`. The first recorded command at `i` would be the training label. A controller that predicts a whole movement could instead learn the sequence of commands from `i` through `j − 1`. We can sample these pairs from the recording without rerunning physics or storing every possible sequence.
+
+**7,140 possible pairs do not imply a 7,140× speedup.** Many share the same actions, some visit nearly identical poses, and a push or collision may have helped the hand reach a goal. Training on each pair also costs time. To measure any speedup, we would compare endpoint training and trajectory sampling on the same held-out tasks, tracking both physics steps and total training time to the same accuracy. The measured **4.10×** speedup above compares the two single-reach methods. Neither method used these extra pairs.
 
 ## Do the movements look more natural?
 
