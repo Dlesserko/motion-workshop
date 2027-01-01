@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const offline = location.protocol === 'file:';
+  const hosted = location.hostname.endsWith('.github.io');
+  const offline = location.protocol === 'file:' || hosted;
   const number = (n, decimals = 1) => n.toFixed(decimals);
   const count = n => n.toLocaleString('en-US') + (n === 1 ? ' attempt' : ' attempts');
   const failure = msg => {
@@ -248,7 +249,9 @@
       timer = setTimeout(poll, 3500);
     }
   };
-  if (offline) notice('Viewing a saved recording. Run Start.cmd to enable GPU training and manual control.');
+  if (offline) notice(hosted
+    ? 'Interactive replay. Download the project and run Start.cmd for manual control and GPU training.'
+    : 'Viewing a saved recording. Run Start.cmd to enable GPU training and manual control.');
   else poll();
 
   let hand, accepted = [...data.home], requested = [...accepted];
