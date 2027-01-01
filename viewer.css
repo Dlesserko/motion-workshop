@@ -34,9 +34,11 @@ nav {padding:4px;gap:3px;border-radius:11px;background:#edf2f8}
 nav button {min-height:32px;border-color:transparent;color:var(--muted);background:none;font-size:14px}
 nav button[aria-pressed=true] {background:white;color:var(--blue);box-shadow:0 1px 5px #102e561a}
 main {padding:16px 0}
+main section {scroll-margin-top:120px}
 .toolbar {align-items:flex-end;flex-wrap:wrap}
 .toolbar label {display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 .toolbar select {font-size:15px;min-width:120px}
+#choiceNote {flex:1 1 20rem;max-width:42rem;align-self:center;border-left:1px solid var(--line);padding-left:16px;margin-left:4px;color:var(--muted);font-size:14px}
 .training {margin-left:auto;flex-wrap:wrap}
 .notice,#fault {margin-top:12px;padding:9px 12px;border-radius:8px;background:#e4edfa;font-size:14px}
 progress {accent-color:var(--blue);height:12px;width:145px;flex-shrink:0}
@@ -97,6 +99,9 @@ footer {padding:10px 6px}
   .toolbar label {flex:1}
   .toolbar select {min-width:0;width:100%;padding:5px;font-size:14px}
   .toolbar #stage {min-width:10em}
+  #pathControls label:first-child {flex:1 0 6em}
+  #pathControls label:nth-child(2) {flex:2 0 15.5em}
+  #choiceNote {flex-basis:100%;margin:0;padding:0;border:0;font-size:13px}
   .training {margin:0;gap:8px}
   .training button {font-size:13px}
   .strip {padding:7px 0}

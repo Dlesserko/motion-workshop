@@ -11,8 +11,9 @@
     <div class="navbar wrap">
       <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30h16M13 29l-4-12L22 7l7 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g stroke="currentColor" stroke-width="3" fill="white"><circle cx="9" cy="17" r="4.3"/><circle cx="22" cy="7" r="4.3"/></g><circle cx="29" cy="17" r="4" fill="#ff574e"/></svg>Motion Workshop</h1>
       <nav aria-label="View mode">
-        <button id="compareTab" aria-pressed="true" aria-controls="compare">Compare</button>
+        <button id="compareTab" aria-pressed="true" aria-controls="compare replay">Compare</button>
         <button id="manualTab" aria-pressed="false" aria-controls="manual">Manual control</button>
+        <button id="trajectoriesTab" aria-pressed="false" aria-controls="trajectories replay">Trajectories</button>
       </nav>
       <a href="report.html" target="_blank" rel="noopener">Training report ↗</a>
     </div>
@@ -33,6 +34,16 @@
         <progress id="progress" max="1" value="0" hidden></progress>
         <span id="status" role="status"></span>
       </div>
+    </section>
+    <section id="trajectories" hidden aria-label="Trajectory comparison">
+      <div id="pathControls" class="toolbar">
+        <label>Example<select id="example"></select></label>
+        <label>Trajectory on the right<select id="choice" aria-describedby="choiceNote"></select></label>
+        <p id="choiceNote">Both arms start in the same pose and aim for the same target. The percentages in the menu show the probability the network assigns to each trajectory.</p>
+      </div>
+      <div id="pathError" class="notice error" role="alert" hidden>Trajectory recordings unavailable. Check results/paths.js.</div>
+    </section>
+    <section id="replay" aria-label="Synchronized playback">
       <div class="strip">
         <span class="legend"><i></i><span id="coords"></span><span id="tolerance"></span><span id="sampleNote">Recording · Index fingertip</span></span>
         <button class="link" id="resetView">Reset both views</button>
@@ -83,7 +94,7 @@
       <div class="viewport"></div>
       <div class="strip scores">
         <span>Distance to target <b class="distance"></b></span>
-        <span>Hit rate (256 targets) <b class="success"></b></span>
+        <span><span class="rateLabel">Hit rate (256 targets)</span> <b class="success"></b></span>
       </div>
     </article>
   </template>
@@ -91,6 +102,7 @@
   <script src="view3d.js"></script>
   <script src="geometry.js"></script>
   <script src="results/recording.js"></script>
+  <script src="results/paths.js"></script>
   <script src="viewer.js"></script>
 </body>
 </html>

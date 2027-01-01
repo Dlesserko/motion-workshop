@@ -2,7 +2,7 @@
 
 Can a robot arm learn from a miss? Ask it to reach point **A**. If the fingertip ends up at **B**, keep the commands and teach the network how to reach **B**. Next time someone asks for a point near B, the arm already has a useful example.
 
-**[Open the 3D demo](https://dlesserko.github.io/motion-workshop/viewer.html)** · [Training report](https://dlesserko.github.io/motion-workshop/report.html) · [Download the demo](https://github.com/Dlesserko/motion-workshop/archive/refs/heads/master.zip) · [Arm replay](docs/motion-workshop.gif) · [Character replay](#arm-reaching-on-a-character) · [Read the training code](learning.py)
+**[Open the 3D demo](https://dlesserko.github.io/motion-workshop/viewer.html)** · [Try six ways to reach one point](https://dlesserko.github.io/motion-workshop/viewer.html#trajectories) · [Training report](https://dlesserko.github.io/motion-workshop/report.html) · [Download the demo](https://github.com/Dlesserko/motion-workshop/archive/refs/heads/master.zip) · [Arm replay](docs/motion-workshop.gif) · [Character replay](#arm-reaching-on-a-character) · [Read the training code](learning.py)
 
 For offline playback, unzip the project and open **`viewer.html`** in a WebGL browser. Playback needs no Python installation or CUDA. Open **`report.html`** to explore the learning curves.
 
@@ -109,7 +109,7 @@ The two methods use different learning objectives. These results compare the com
 
 ## Reusing a trajectory for multiple goals
 
-**Proposed extension.** The published arm experiment chooses one command vector for a whole reach. Its 37 recorded poses show the motion over 36 intervals. The trainer uses the endpoint of each attempt. The following idea would require a controller that can start from different states and choose actions along the way.
+The **Compare** tab uses one command per reach from a fixed starting pose. **Trajectories** adds moving starts, feedback and several ways to reach the same target. Here is how one recording supplies many training examples.
 
 Imagine recording one second of motion at 120 Hz. Keep one state after each physics step, giving **120 recorded states**. Also save the command applied between each pair of consecutive states. A state could include joint angles, velocities and contacts. Any later state in the same attempt can supply a goal for an earlier one.
 
@@ -136,9 +136,34 @@ For 120 states, 120 × 119 / 2 = 7,140
 
 Each row uses one continuous recording of the stated duration. If we also save the initial state before the first step, one second gives 121 states and 7,260 pairs.
 
-For a pair `i < j`, we could give the controller the current state at `i`, the fingertip position at `j` and the number of steps remaining, `j − i`. The first recorded command at `i` would be the training label. A controller that predicts a whole movement could instead learn the sequence of commands from `i` through `j − 1`. We can sample these pairs from the recording without rerunning physics or storing every possible sequence.
+### What happens when the arm can choose?
 
-**7,140 possible pairs do not imply a 7,140× speedup.** Many share the same actions, some visit nearly identical poses, and a push or collision may have helped the hand reach a goal. Training on each pair also costs time. To measure any speedup, we would compare endpoint training and trajectory sampling on the same held-out tasks, tracking both physics steps and total training time to the same accuracy. The measured **4.10×** speedup above compares the two single-reach methods. Neither method used these extra pairs.
+[Open **Trajectories**](https://dlesserko.github.io/motion-workshop/viewer.html#trajectories) and pause at the end of **Example #1**. Switch the right arm from **#1** to **#5**. The elbow angle changes from −72.8° to −108.1°, and finger curl drops from 61.5% to 33.1%. Both reaches hit the same point from the same start. The left arm shows the single prediction for comparison.
+
+The new [training script](paths.py) collects 8,192 motions from random starting poses. Each lasts up to one second with 120 intervals and the initial pose included. A contact ends the usable part of a recording. The resulting data contain **49,440,452 possible pairs**. Sampling them on demand avoids storing millions of overlapping sequences.
+
+For a pair `i < j`, the network receives five joint controls at `i`, the target at `j`, its offset from the current fingertip in the rotating base frame, and the time remaining. It learns the displacement to the recorded joint configuration at `j`. In this kinematic arm a configuration is a valid servo target. A dynamic robot would also need velocities and the actual intervening controls.
+
+The controller reads the arm every 10 ticks, **12 times per reach**. It predicts a new destination for the joints and follows the next portion of a smooth cubic motion toward it. Contact stops the reach at the last valid pose. The controller gets no reference pose for the answer at test time.
+
+The multiple-choice network groups recorded wrist angles and finger curls into six clusters using k-means. A shared three-layer network with 192 units per layer predicts six displacements and six scores. Training updates the displacement for the matching cluster and uses cross-entropy to learn its probability. The highest-scoring choice at the start stays selected through the reach. The network keeps correcting the joint targets within that choice. The menu lets you inspect the alternatives. Their percentages are model probabilities, separate from measured hit rates.
+
+### Results on 256 held-out start–target pairs
+
+Each of the three networks trained for 3,600 updates of 768 examples per run on the same recordings. The two trajectory methods draw a complete motion 25% of the time and otherwise sample a random pair. The table shows medians across five seeds. Every method gets the same 256 previously unseen pairs with a 5 cm tolerance. Only the first choice counts.
+
+| Training data | Predictions per reach | Hit rate | Mean fingertip error |
+|---|---:|---:|---:|
+| Endpoints only | 1 | 98.83% | 2.12 cm |
+| Same endpoint weights, queried repeatedly | 12 | 34.77% | 6.90 cm |
+| Trajectory pairs, single prediction | 12 | 100% | 0.69 cm |
+| Trajectory pairs, six choices | 12 | 100% | 0.62 cm |
+
+The second row is a diagnostic. Repeated queries expose the endpoint model to shorter remaining times it rarely saw during training. With trajectory training, both approaches hit every target in all five runs. The clearest benefit of six choices was variety. For a median **255 of 256** cases, the first choice and at least one other successful choice differed by 10° at the elbow or 15 percentage points of finger curl at the same instant.
+
+These test goals come from reachable, contact-free motions of the same arm. The experiment has no external obstacles, changing payloads or human motion labels. It does not measure a speedup to a fixed accuracy. The **4.10×** result above belongs to the original fixed-start comparison. The number of possible pairs alone cannot predict a speedup because the examples overlap and each update takes time.
+
+The viewer shows the first 12 cases of seed 11. [Replay data](results/paths.js) include every run's scores and training times. [Saved weights](results/paths.pt) include all three models from seed 11 and the 256 test starts and targets.
 
 ## Do the movements look more natural?
 
@@ -157,8 +182,9 @@ py -3.11 -m pip install torch==2.5.0 --index-url https://download.pytorch.org/wh
 
 - **Interactive mode.** Run `Start.cmd` to open the local viewer. Keep the console open. Press **Train on GPU** to repeat the five paired runs. The viewer shows sample reaches from the current networks while the GPU trains in batches. Press Ctrl+C in the console to stop the server.
 - **Manual control.** The 11 sliders control the base, three links, wrist rotation, individual fingers and finger adduction. Try moving **Finger adduction** all the way to the right from the starting pose. The fingers stop at the last valid pose before contact. Click **Reset pose** to start over.
-- **Headless training.** Run `Train_GPU.cmd` or `py -3.11 -B -X utf8 train.py`. Each training session replaces the files in `results/` and regenerates `report.html`. Copy the existing results first if you want to keep them. Use one training process per directory.
-- **Verification.** Run `py -3.11 -B -X utf8 check.py` to evaluate the supplied weights, compare the recorded trajectories, verify manual contact cases and check the geometry of the saved poses.
+- **Headless training.** Run `Train_GPU.cmd` or `py -3.11 -B -X utf8 train.py`. Each original training session replaces `results/recording.js`, `results/weights.pt` and `results/metrics.json` and regenerates `report.html`. Copy the existing results first if you want to keep them. Use one training process per directory.
+- **Trajectories.** Run `py -3.11 -B -X utf8 paths.py` to train the three feedback experiment models on CUDA. This replaces `results/paths.pt` and `results/paths.js`. Reload the viewer after training. Run `py -3.11 -B -X utf8 check_paths.py` to replay the first seed, verify the metrics and check all 84 displayed trajectories for contact and joint limits.
+- **Original experiment verification.** Run `py -3.11 -B -X utf8 check.py` to evaluate the supplied weights, compare the recorded trajectories, verify manual contact cases and check the geometry of the saved poses.
 
 ### Training details
 
@@ -194,7 +220,9 @@ The simulator models three rigid links of 34, 30 and 21 cm, a palm and five fing
 
 I came up with the idea of turning a missed reach into a training example for the point the arm actually reached. I later found a closely related approach called Goal-Conditioned Supervised Learning (GCSL), described in [Learning to Reach Goals via Iterated Supervised Learning](https://arxiv.org/abs/1912.06088). Explore the [original GCSL project](https://github.com/dibyaghosh/gcsl) and its [demo notebook](https://github.com/dibyaghosh/gcsl/blob/cfae5609cee79e5a2228fb7653451023c41a64cb/GCSLDemo.ipynb).
 
-GCSL learns from states and actions along trajectories. This experiment takes the simpler case of a single reach from a fixed pose, with the achieved fingertip position as the new goal and a five-number command as the label. The links above point to the original research project. Motion Workshop runs independently of GCSL.
+GCSL learns from states and actions along trajectories. The original Compare experiment takes the simpler case of a single reach from a fixed pose, with the achieved fingertip position as the new goal and a five-number command as the label. The links above point to the original research project. Motion Workshop runs independently of GCSL.
+
+For a related way to represent multiple actions, see [Behavior Transformers](https://arxiv.org/abs/2206.11251). The Trajectories model uses a small feedforward network with clustered wrist and finger poses. It runs without a transformer, diffusion sampler or separate planner.
 
 ## License
 

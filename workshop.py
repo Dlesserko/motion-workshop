@@ -13,7 +13,7 @@ from train import ROOT,train,compact
 
 MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'}
 ASSETS={'viewer.html','viewer.js','viewer.css','geometry.js','view3d.js','vendor/three.min.js',
-        'results/recording.js','report.html'}
+        'results/recording.js','results/paths.js','report.html'}
 arm=Arm()
 state=dict(running=False,error='',progress=0.,message='',stage=None,run=0)
 lock=threading.Lock()

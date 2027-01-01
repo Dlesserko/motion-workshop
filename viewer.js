@@ -4,6 +4,7 @@
   const hosted = location.hostname.endsWith('.github.io');
   const offline = location.protocol === 'file:' || hosted;
   const number = (n, decimals = 1) => n.toFixed(decimals);
+  const percent = n => number(n * 100) + '%';
   const count = n => n.toLocaleString('en-US') + (n === 1 ? ' attempt' : ' attempts');
   const failure = msg => {
     $('fault').textContent = msg;
@@ -18,18 +19,19 @@
     return;
   }
   const data = window.RECORDING;
+  const paths = window.PATHS;
+  const hasPaths = Boolean(paths?.examples?.length && paths.summary);
   const panels = [];
   try {
     for (const info of data.methods) {
       const el = $('scene').content.firstElementChild.cloneNode(true);
       el.style.setProperty('--color', info.color);
-      el.querySelector('h2 span').textContent = info.name;
       $('duo').append(el);
       const note = document.createElement('p');
-      note.textContent = info.detail;
       $('details').append(note);
       panels.push({
-        id: info.id, view: new ArmView(el.querySelector('.viewport')),
+        id: info.id, info, note, view: new ArmView(el.querySelector('.viewport')),
+        title: el.querySelector('h2 span'), rateLabel: el.querySelector('.rateLabel'),
         distance: el.querySelector('.distance'), result: el.querySelector('.result'),
         success: el.querySelector('.success')
       });
@@ -43,13 +45,34 @@
   right.view.onCamera = state => left.view.setCamera(state);
   $('resetView').onclick = () => left.view.reset();
 
-  let stages, current, playing = false, time = 1000, clock = 0, raf;
+  let tab, stages, current, playing = false, time = 1000, clock = 0, raf;
+  const playback = {
+    compare: {time: 1000, mode: 'all'},
+    trajectories: {time: 1000, mode: 'repeat'}
+  };
   let liveStage = null, following = false, running = false, starting = false;
   let lastShown = null, lastIndex = -1, lastGoal = -1;
   const goalNo = () => Number($('goal').value);
   data.seeds.forEach((seed, i) => $('seed').add(new Option('#' + (i + 1), seed)));
   data.examples.forEach((p, i) => $('goal').add(new Option('#' + (i + 1), i)));
-  $('tolerance').textContent = 'Tolerance ' + number(data.tolerance * 100, 1) + ' cm';
+  function selectExample() {
+    const example = paths.examples[$('example').selectedIndex];
+    $('choice').replaceChildren();
+    example.modes.forEach((mode, i) => {
+      const name = i === 0 ? 'Network pick' : 'Alternative';
+      $('choice').add(new Option(`#${i + 1} · ${name} · ${percent(mode.prob)}`, i));
+    });
+    $('choice').selectedIndex = 0;
+  }
+  if (hasPaths) {
+    paths.examples.forEach((_, i) => $('example').add(new Option(`#${i + 1} of ${paths.examples.length}`, i)));
+    selectExample();
+    $('example').onchange = () => { selectExample(); draw(); };
+    $('choice').onchange = draw;
+  } else {
+    $('pathControls').hidden = true;
+    $('pathError').hidden = false;
+  }
   function selectSeed(episodes) {
     stages = data.stages.filter(s => s.seed === Number($('seed').value))
       .sort((a,b) => a.episodes - b.episodes);
@@ -61,30 +84,36 @@
     current = stages[idx];
   }
   function draw() {
-    const k = goalNo(), target = data.examples[k];
-    const idx = Math.round(Math.min(time, 1000) * (current.trials[left.id][k].q.length - 1) / 1000);
-    if (lastShown === current && lastIndex === idx && lastGoal === k) return;
+    if ($('replay').hidden) return;
+    const pathsTab = tab === 'trajectories';
+    const k = pathsTab ? $('example').selectedIndex : goalNo();
+    const example = pathsTab ? paths.examples[k] : null;
+    const target = pathsTab ? example.target : data.examples[k];
+    const first = pathsTab ? example.single : current.trials[left.id][k];
+    const second = pathsTab ? example.modes[$('choice').selectedIndex] : current.trials[right.id][k];
+    const final = first.q.length - 1;
+    const idx = Math.round(Math.min(time, 1000) * final / 1000);
+    if (lastShown === second && lastIndex === idx && lastGoal === k) return;
     if (lastGoal !== k) {
       $('coords').textContent = 'Target (cm)  ·  ' +
         target.map((value, i) => 'XYZ'[i] + ' ' + number(value * 100)).join('   /   ');
     }
-    const final = current.trials[left.id][k].q.length - 1;
     const milliseconds = Math.round(idx / final * 1000);
     $('time').value = milliseconds;
     $('timeLabel').textContent = number(milliseconds / 1000, 2) + ' / 1.00 s';
     for (const p of panels) {
-      const trial = current.trials[p.id][k];
+      const trial = p === left ? first : second;
       const {segments,tip} = window.armGeometry(trial.q[idx]);
       const distance = Math.hypot(...tip.map((v, i) => v - target[i]));
       p.view.show(segments, target, tip);
       p.distance.textContent = number(distance * 100) + ' cm';
-      p.success.textContent = number(current.success[p.id] * 100) + '%';
-      const done = idx === final, hit = distance <= data.tolerance;
+      if (!pathsTab && lastShown !== second) p.success.textContent = percent(current.success[p.id]);
+      const done = idx === final, hit = distance <= (pathsTab ? paths : data).tolerance;
       p.result.textContent = !done ? 'Moving' :
         (hit ? 'Hit' : 'Miss') + (trial.blocked ? ' · Contact' : '');
       p.result.className = 'result' + (done && trial.blocked ? ' stop' : done && hit ? ' hit' : '');
     }
-    lastShown = current;
+    lastShown = second;
     lastGoal = k;
     lastIndex = idx;
   }
@@ -96,7 +125,7 @@
     $('playIcon').setAttribute('d', 'M3 1L15 8L3 15Z');
   }
   function applyLatest() {
-    if (following && liveStage && liveStage !== current) follow(true);
+    if (tab === 'compare' && following && liveStage && liveStage !== current) follow(true);
   }
   function tick(stamp) {
     if (!playing) return;
@@ -107,9 +136,14 @@
       pause();
     } else if (time >= 1350) {
       applyLatest();
-      if ($('mode').value === 'all' && !following) {
-        $('stage').selectedIndex = ($('stage').selectedIndex + 1) % stages.length;
-        current = stages[$('stage').selectedIndex];
+      if ($('mode').value === 'all') {
+        if (tab === 'trajectories') {
+          $('example').selectedIndex = ($('example').selectedIndex + 1) % paths.examples.length;
+          selectExample();
+        } else if (!following) {
+          $('stage').selectedIndex = ($('stage').selectedIndex + 1) % stages.length;
+          current = stages[$('stage').selectedIndex];
+        }
       }
       time = 0;
     }
@@ -143,7 +177,6 @@
     draw();
   };
   selectSeed();
-  draw();
 
   async function api(path, body) {
     const response = await fetch('/api/' + path, body === undefined ? {cache:'no-store'} : {
@@ -164,7 +197,6 @@
   }
   function follow(active) {
     following = active;
-    $('sampleNote').textContent = (active ? 'Live training' : 'Recording') + ' · Index fingertip';
     $('seed').disabled = $('stage').disabled = active;
     $('follow').setAttribute('aria-pressed', String(active));
     $('follow').textContent = active ? 'View recording' : 'Follow training';
@@ -179,7 +211,10 @@
     } else if (!active) {
       selectSeed(current.episodes);
     }
-    draw();
+    if (tab === 'compare') {
+      $('sampleNote').textContent = (active ? 'Live training' : 'Recording') + ' · Index fingertip';
+      draw();
+    }
   }
   $('follow').onclick = () => {
     follow(!following);
@@ -325,18 +360,56 @@
     pose('Home pose.');
   };
   $('resetHandView').onclick = () => hand.reset();
-  function switchTab(manual) {
-    if (manual) pause();
-    if (!manual && pendingReload) { location.reload(); return; }
-    $('compare').hidden = manual;
-    $('manual').hidden = !manual;
-    $('compareTab').setAttribute('aria-pressed', String(!manual));
-    $('manualTab').setAttribute('aria-pressed', String(manual));
-    if (manual && !hand) {
+  const tabs = ['compare', 'manual', 'trajectories'];
+  function switchTab() {
+    const hash = location.hash.slice(1);
+    const next = tabs.includes(hash) ? hash : 'compare';
+    if (next === tab) return;
+    if (next === 'compare' && pendingReload) { location.reload(); return; }
+    if (playback[tab]) {
+      pause();
+      playback[tab] = {time, mode: $('mode').value};
+    }
+    tab = next;
+    for (const id of tabs) {
+      $(id).hidden = id !== tab;
+      $(id + 'Tab').setAttribute('aria-pressed', String(id === tab));
+    }
+    const pathsTab = tab === 'trajectories';
+    $('replay').hidden = tab === 'manual' || (pathsTab && !hasPaths);
+    if (tab === 'manual' && !hand) {
       hand = new ArmView($('handView'));
       pose('Home pose.');
     }
+    if ($('replay').hidden) return;
+
+    // Both experiments share the camera pair and player, but keep their own playback position.
+    time = playback[tab].time;
+    $('mode').options[0].textContent = pathsTab ? 'Loop all examples' : 'Loop all stages';
+    $('mode').value = playback[tab].mode;
+    $('sampleNote').textContent = (!pathsTab && following ? 'Live training' : 'Recording') + ' · Index fingertip';
+    $('tolerance').textContent = 'Tolerance ' + number((pathsTab ? paths : data).tolerance * 100) + ' cm';
+    if (pathsTab) {
+      const {single, multi, testCount} = paths.summary;
+      left.title.textContent = 'Single prediction';
+      right.title.textContent = 'Multiple choices';
+      left.success.textContent = percent(single.success);
+      right.success.textContent = percent(multi.success);
+      left.note.textContent = `The model predicts one trajectory for each starting pose and target. Its mean error across ${testCount} test cases is ${number(single.mae)} cm.`;
+      right.note.textContent = `The network picks a trajectory before the arm moves. Only that first choice counts toward its test hit rate and mean error of ${number(multi.mae)} cm.`;
+      for (const p of panels) p.rateLabel.textContent = 'Test hit rate';
+    } else {
+      for (const p of panels) {
+        p.title.textContent = p.info.name;
+        p.note.textContent = p.info.detail;
+        p.rateLabel.textContent = 'Hit rate (256 targets)';
+      }
+    }
+    lastShown = null;
+    lastGoal = -1;
+    draw();
   }
-  $('compareTab').onclick = () => switchTab(false);
-  $('manualTab').onclick = () => switchTab(true);
+  for (const id of tabs) $(id + 'Tab').onclick = () => { location.hash = id; };
+  window.addEventListener('hashchange', switchTab);
+  switchTab();
 })();
