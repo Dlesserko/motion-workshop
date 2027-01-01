@@ -2,7 +2,7 @@
 
 Can a robot arm learn from a miss? Ask it to reach point **A**. If the fingertip ends up at **B**, keep the commands and teach the network how to reach **B**. Next time someone asks for a point near B, the arm already has a useful example.
 
-**[Open the 3D demo](https://dlesserko.github.io/motion-workshop/viewer.html)** · [Training report](https://dlesserko.github.io/motion-workshop/report.html) · [Download the demo](https://github.com/Dlesserko/motion-workshop/archive/refs/heads/master.zip) · [Watch the full replay](docs/motion-workshop.gif) · [Read the training code](learning.py)
+**[Open the 3D demo](https://dlesserko.github.io/motion-workshop/viewer.html)** · [Training report](https://dlesserko.github.io/motion-workshop/report.html) · [Download the demo](https://github.com/Dlesserko/motion-workshop/archive/refs/heads/master.zip) · [Arm replay](docs/motion-workshop.gif) · [Character replay](#arm-reaching-on-a-character) · [Read the training code](learning.py)
 
 For offline playback, unzip the project and open **`viewer.html`** in a WebGL browser. Playback needs no Python installation or CUDA. Open **`report.html`** to explore the learning curves.
 
@@ -18,6 +18,16 @@ For offline playback, unzip the project and open **`viewer.html`** in a WebGL br
 4. Jump to **153,600 attempts**. Both hit this target. The left endpoint is 4.5 cm away and the right is 0.4 cm away. Rotate the view to compare the elbow and finger positions. Switch targets to see when the difference holds up.
 
 The six selectable targets are the first six of 256 held-out points. **Distance to target** refers to the current frame and target. **Hit rate** summarizes all 256 endpoints at the selected stage.
+
+## Arm reaching on a character
+
+In this separate experiment, each network controls 37 joint axes from the collarbone to the fingertips. Watch the red target and the cyan fingertip marker as both characters reach for the same six points. Contact can stop the arm before the fingertip reaches its target.
+
+[![Two characters reaching for six targets with their right hands, shown side by side](docs/arm-reaching.gif)](docs/arm-reaching.gif)
+
+The replay shows **run 1 at 115,200 attempts per method**. The hit rates below the characters cover all 256 test targets. At this stage, A hit 48.4% and B hit 85.9%. The **Final A / B** figures in the sidebar summarize all five runs at 268,800 attempts. By then the median hit rates were 85.5% for A and 11.3% for B.
+
+Only the replay of this experiment is included here. The downloadable simulator and the timing results below use the three-link arm.
 
 ## How a miss becomes a training example
 
