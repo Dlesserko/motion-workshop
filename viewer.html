@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Workshop</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header>
+    <div class="navbar wrap">
+      <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30h16M13 29l-4-12L22 7l7 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g stroke="currentColor" stroke-width="3" fill="white"><circle cx="9" cy="17" r="4.3"/><circle cx="22" cy="7" r="4.3"/></g><circle cx="29" cy="17" r="4" fill="#ff574e"/></svg>Motion Workshop</h1>
+      <nav aria-label="View mode">
+        <button id="compareTab" aria-pressed="true" aria-controls="compare">Compare</button>
+        <button id="manualTab" aria-pressed="false" aria-controls="manual">Manual control</button>
+      </nav>
+      <a href="report.html" target="_blank" rel="noopener">Training report ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="fault" role="alert" hidden></div>
+    <section id="compare" aria-label="Model comparison">
+      <div class="toolbar">
+        <label>Run<select id="seed"></select></label>
+        <label>Target<select id="goal"></select></label>
+        <label>Training stage<select id="stage"></select></label>
+        <div class="training">
+          <button class="primary" id="train" disabled>Train on GPU</button>
+          <button id="follow" aria-pressed="false" hidden>Follow training</button>
+        </div>
+      </div>
+      <div class="notice" id="statusBox" hidden>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="strip">
+        <span class="legend"><i></i><span id="coords"></span><span id="tolerance"></span><span id="sampleNote">Recording · Index fingertip</span></span>
+        <button class="link" id="resetView">Reset both views</button>
+      </div>
+      <div id="duo"></div>
+      <div class="playbar panel">
+        <button id="play" class="primary" aria-label="Play">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M3 1L15 8L3 15Z"/></svg>
+          <span id="playLabel">Play</span>
+        </button>
+        <div class="scrub">
+          <input type="range" min="0" max="1000" step="1" value="1000" id="time" aria-label="Attempt playback position">
+          <output id="timeLabel" for="time"></output>
+        </div>
+        <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        <select id="mode" aria-label="Playback mode"><option value="all">Loop all stages</option><option value="repeat">Repeat attempt</option><option value="once">Play once</option></select>
+      </div>
+      <div id="details"></div>
+    </section>
+    <section id="manual" hidden aria-label="Manual arm control">
+      <div id="manualOffline" class="notice" hidden>To control the arm, run Start.cmd and select Manual control in the window that opens.</div>
+      <div class="handLayout">
+        <div class="panel handScene">
+          <div class="strip">
+            <strong>Arm pose</strong>
+            <button class="link" id="resetHandView">Reset view</button>
+          </div>
+          <div id="handView" class="viewport"></div>
+          <div class="strip" id="handStatus" role="status"></div>
+        </div>
+        <div class="panel knobs">
+          <div class="strip">
+            <strong>Joints</strong>
+            <button class="link" id="resetHand">Reset pose</button>
+          </div>
+          <div id="sliders"></div>
+        </div>
+      </div>
+    </section>
+    <footer>Drag with the left mouse button to rotate the view, drag with the right to pan, and scroll to zoom. On a touchscreen, use one or two fingers. Each small grid square is 10 cm across.</footer>
+  </main>
+  <template id="scene">
+    <article class="panel scene">
+      <div class="strip">
+        <h2><i></i><span></span></h2>
+        <span class="result"></span>
+      </div>
+      <div class="viewport"></div>
+      <div class="strip scores">
+        <span>Distance to target <b class="distance"></b></span>
+        <span>Hit rate (256 targets) <b class="success"></b></span>
+      </div>
+    </article>
+  </template>
+  <script src="vendor/three.min.js"></script>
+  <script src="view3d.js"></script>
+  <script src="geometry.js"></script>
+  <script src="results/recording.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
+

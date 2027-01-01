@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Workshop · Training results</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #162b3e;
+    --subtle: #53677d;
+    --line: #dce5ee;
+    --accent: #185795;
+    --tint: #f3f7fb;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: #f1f5f9;
+    color: var(--ink);
+    font: 15px/1.48 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 1440px; margin: auto; padding: 32px clamp(14px, 3vw, 46px) 48px }
+  h1, h2, p, ul { margin: 0 }
+  h1 { font-size: clamp(24px, 2.45vw, 36px); letter-spacing: -.035em; line-height: 1.18; flex: 1 1 420px }
+  h2 { font-size: 21px; letter-spacing: -.025em; line-height: 1.3 }
+  .row, .method, .threshold, .toggle, .launch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .row { justify-content: space-between; flex-wrap: wrap }
+  .rule { margin-top: 12px; max-width: 110ch; white-space: pre-line }
+  .hint, .threshold { color: var(--subtle); font-size: 13px }
+  .hint { margin-top: 5px }
+  section {
+    background: #fff;
+    padding: clamp(14px, 2vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    margin-top: 20px;
+    box-shadow: 0 2px 6px #19314d04;
+  }
+  button, .launch {
+    min-height: 39px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 17px;
+    cursor: pointer;
+  }
+  .launch { background: var(--accent); color: white; text-decoration: none; min-height: 44px; gap: 9px }
+  .launch:hover { background: #104779 }
+  .toggle { padding: 3px; border-radius: 11px; background: #edf2f7; gap: 3px }
+  .toggle button { background: transparent; color: var(--subtle) }
+  .toggle button:hover { color: var(--accent) }
+  .toggle button[aria-pressed=true] { color: var(--accent); background: white; box-shadow: 0 1px 5px #1a365624 }
+  :focus-visible { outline: 3px solid #589be6; outline-offset: 3px }
+  .threshold { gap: 7px; margin-top: 6px }
+  .threshold::before { content: ""; width: 22px; border-top: 2px dashed #516377 }
+  .figure { margin: 13px 0 0 }
+  #curve { display: block; width: 100%; height: clamp(260px, 35vh, 390px); touch-action: pan-y; cursor: crosshair }
+  #curve text { fill: var(--subtle); font: 12px system-ui, "Segoe UI", sans-serif }
+  .axis-info { font-size: 14px; gap: 5px 16px }
+  .axis-info .hint { margin: 0 }
+  .cards { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 12px; margin: 16px 0 2px }
+  .card { background: var(--tint); border-radius: 11px; padding: 13px 16px }
+  .method { gap: 8px; overflow-wrap: anywhere; font-weight: 600 }
+  .method::before { content: ""; height: 10px; width: 10px; border-radius: 50%; background: var(--color); flex: none }
+  .card .method { font-size: 14px }
+  .card strong { font-size: 25px; letter-spacing: -.02em; display: block; margin-top: 4px }
+  .card .hint { margin-top: 1px }
+  .scroll { overflow-x: auto; margin: 14px -4px 12px; padding: 0 4px }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: right }
+  td, th { padding: 14px 10px; border-bottom: 1px solid var(--line) }
+  td { white-space: nowrap }
+  th:first-child { text-align: left; min-width: 230px }
+  thead th { background: var(--tint); color: var(--subtle); font-size: 13px; font-weight: 600; min-width: 101px; line-height: 1.35 }
+  th .hint { font-weight: 400; margin-left: 18px; line-height: 1.38 }
+  tbody tr:hover { background: #f8fafc }
+  ul { padding-left: 20px; margin-top: 14px; color: var(--subtle); font-size: 14px }
+  li + li { margin-top: 7px }
+  [hidden] { display: none !important }
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    .card { padding: 11px }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 14px }
+    main { padding: 20px 10px 30px }
+    section { padding: 14px; border-radius: 14px }
+    .cards { gap: 7px }
+    .cards.three { grid-template-columns: 1fr }
+    .cards.three .card { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px }
+    .cards.three .hint { grid-row: 2; grid-column: 1 }
+    .cards.three strong { grid-row: 1 / 3; grid-column: 2; margin: 0 }
+    .card strong { font-size: 21px }
+    .card .method { font-size: 13px }
+    .method { gap: 5px }
+    .method::before { width: 8px; height: 8px }
+    .toggle, .launch { width: 100%; justify-content: center }
+    .toggle button { flex: 1; padding-inline: 8px }
+    #curve { height: 235px }
+  }
+  @media print {
+    body { background: white }
+    main { padding: 0 }
+    section { break-inside: avoid; box-shadow: none }
+    .launch, .toggle, .interactive { display: none }
+    .scroll { overflow: visible }
+    table, thead th, th .hint { font-size: 10px }
+    th:first-child, thead th { min-width: 0 }
+    td, th { padding: 6px }
+    .method::before { print-color-adjust: exact }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="row">
+      <h1 id="title"></h1>
+      <a class="launch" href="viewer.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/>
+        </svg>
+        Open 3D viewer
+      </a>
+    </div>
+    <p class="rule" id="rule"></p>
+    <p id="paired" style="margin-top:14px;color:#0b6456;font-size:17px;font-weight:600;line-height:1.55"></p>
+  </header>
+  <section aria-labelledby="progress-heading">
+    <div class="row">
+      <div>
+        <h2 id="progress-heading">Test success rate during training</h2>
+        <span class="threshold" id="threshold"></span>
+      </div>
+      <div class="toggle" role="group" aria-label="Horizontal axis">
+        <button id="attempts" type="button" aria-pressed="true">Attempts</button>
+        <button id="seconds" type="button" aria-pressed="false">Time (s)</button>
+      </div>
+    </div>
+    <div class="figure">
+      <svg id="curve" role="slider" tabindex="0" aria-label="Training stage" aria-describedby="reading"></svg>
+    </div>
+    <div class="row axis-info">
+      <strong id="selected"></strong>
+      <span class="hint interactive">Hover, tap or use the arrow keys to select a training stage.</span>
+    </div>
+    <div id="values" class="cards"></div>
+    <p class="hint" id="reading"></p>
+  </section>
+  <section aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Training results</h2>
+    <p class="hint" id="summary-info"></p>
+    <div class="scroll">
+      <table aria-labelledby="summary-heading">
+        <thead><tr>
+          <th scope="col">Method</th>
+          <th scope="col">Final success rate</th>
+          <th scope="col">Success rate range</th>
+          <th scope="col">Mean error</th>
+          <th scope="col">Training time</th>
+          <th scope="col">Runs reaching threshold</th>
+          <th scope="col">Attempts to threshold</th>
+          <th scope="col">Time to threshold</th>
+        </tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <p class="hint">Error is the straight-line distance from the tip of the index finger to the original target at the end of a reach. A dash means the method reached the threshold in at most half of its runs.</p>
+    <ul id="notes"></ul>
+  </section>
+</main>
+<script>
+"use strict";
+const data = __DATA__;
+const byId = id => document.getElementById(id);
+const make = (tag, parent, text, cls) => {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+};
+const svg = (tag, parent, attrs, text) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+};
+const decimal = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
+const percent = new Intl.NumberFormat("en-US", {style: "percent", maximumFractionDigits: 1});
+const precise = new Intl.NumberFormat("en-US", {maximumSignificantDigits: 3});
+const num = n => n !== 0 && Math.abs(n) < 0.1 ? precise.format(n) : decimal.format(n);
+const pct = n => percent.format(n);
+const sec = n => num(n) + " s";
+document.title = byId("title").textContent = data.title;
+byId("rule").textContent = data.rule;
+byId("threshold").textContent = pct(data.threshold) + " success threshold";
+const repeatCount = new Set(data.runs.map(r => r.seed)).size;
+const cards = byId("values");
+cards.style.setProperty("--count", data.methods.length);
+if (data.methods.length === 3) cards.classList.add("three");
+function median(values) {
+  values.sort((a,b) => a-b);
+  const i = Math.floor(values.length/2);
+  return values.length % 2 ? values[i] : (values[i-1]+values[i])/2;
+}
+const ratios = [];
+for (const seed of data.seeds) {
+  const crossings = data.methods.map(method => {
+    const curve = data.runs.find(r => r.id===method.id && r.seed===seed).curve;
+    return curve.find((p,i) => i+2<curve.length &&
+      curve.slice(i,i+3).every(t => t.success >= data.threshold));
+  });
+  const [a,b] = crossings;
+  if (a && b && b.seconds>0 && b.episodes>0) ratios.push([a.episodes/b.episodes, a.seconds/b.seconds]);
+}
+if (ratios.length) {
+  const formatRatio = i => median(ratios.map(r=>r[i])).toLocaleString('en-US',{maximumFractionDigits:2});
+  byId("paired").textContent = "Both methods reached the " + pct(data.threshold) +
+    " threshold in " + ratios.length + " of " + data.seeds.length + " paired runs. Across those pairs, the median ratio (" +
+    data.methods[0].name + " ÷ " + data.methods[1].name + ") was " + formatRatio(1) +
+    "× for time to threshold and " + formatRatio(0) + "× for attempts to threshold.";
+}
+const series = data.methods.map(m => {
+  const groups = new Map();
+  for (const run of data.runs.filter(r => r.id === m.id)) {
+    for (const p of run.curve) {
+      if (!groups.has(p.episodes)) groups.set(p.episodes, []);
+      groups.get(p.episodes).push(p);
+    }
+  }
+  const points = [...groups].sort(([a],[b]) => a-b).map(([episodes, group]) => ({
+    episodes, success: median(group.map(p => p.success)), seconds: median(group.map(p => p.seconds))
+  }));
+  const tile = make("div", cards, undefined, "card");
+  tile.style.setProperty("--color", m.color);
+  make("div", tile, m.name, "method");
+  return {m, points, value: make("strong", tile), details: make("div", tile, "", "hint")};
+});
+const curve = byId("curve");
+let axis, positions, selection, cursor, xAt, yAt;
+function nearest(values, target, key) {
+  let best = 0;
+  let gap = Infinity;
+  for (let i=0; i<values.length; i++) {
+    const delta = Math.abs(key(values[i])-target);
+    if (delta <= gap) { best = i; gap = delta; }
+    else break;
+  }
+  return best;
+}
+function inspect(index) {
+  selection = Math.max(0, Math.min(positions.length-1, index));
+  const target = positions[selection], x = xAt(target);
+  cursor.setAttribute("x1", x);
+  cursor.setAttribute("x2", x);
+  const caption = axis === "seconds" ? "Training time · " + sec(target) : "Training attempts · " + num(target);
+  byId("selected").textContent = caption;
+  const labels = [caption];
+  for (const s of series) {
+    const p = s.points[nearest(s.points, target, item => item[axis])];
+    s.marker.setAttribute("cx", xAt(p[axis]));
+    s.marker.setAttribute("cy", yAt(p.success));
+    s.value.textContent = pct(p.success);
+    s.details.textContent = num(p.episodes) + " attempts · " + sec(p.seconds);
+    labels.push(s.m.name + " " + s.value.textContent + ", " + s.details.textContent);
+  }
+  curve.setAttribute("aria-valuenow", selection);
+  curve.setAttribute("aria-valuetext", labels.join(". "));
+}
+function drawCurve() {
+  const w = curve.clientWidth, h = curve.clientHeight;
+  if (!w || !h) return;
+  const last = positions.at(-1);
+  const left=48, right=w-Math.max(20, num(last).length*4.5), top=13, bottom=h-31;
+  xAt = n => left + (right-left)*n/(last || 1);
+  yAt = n => bottom - (bottom-top)*n;
+  curve.replaceChildren();
+  curve.setAttribute("viewBox", [0,0,w,h].join(" "));
+  for (let i=0; i<=4; i++) {
+    const y = yAt(i/4);
+    svg("line", curve, {x1:left, x2:right, y1:y, y2:y, stroke:"#dce4ed"});
+    svg("text", curve, {x:left-9, y:y+4, "text-anchor":"end"}, pct(i/4));
+  }
+  const count = Math.max(2, Math.floor((right-left)/82));
+  const rough = (last || 1)/count;
+  const base = Math.pow(10, Math.floor(Math.log10(rough)));
+  const interval = base * [1,2,2.5,5,10].find(v => v*base >= rough);
+  const tick = axis === "episodes" ? Math.ceil(interval) : interval;
+  for (let i=0; i*tick <= last + tick*1e-8; i++) {
+    const x = xAt(i*tick);
+    svg("text", curve, {x, y:bottom+23, "text-anchor":"middle"}, num(i*tick));
+  }
+  const thresholdY = yAt(data.threshold);
+  svg("line",curve,{x1:left, x2:right, y1:thresholdY, y2:thresholdY, stroke:"#516377", "stroke-dasharray":"6 5", "stroke-width":1.5});
+  cursor = svg("line",curve,{y1:top,y2:bottom,stroke:"#899aaf","stroke-width":1.3});
+  for (const s of series) {
+    const coords = s.points.map(p => xAt(p[axis]) + "," + yAt(p.success));
+    svg("polyline",curve,{points:coords.join(" "),stroke:s.m.color,fill:"none","stroke-width":2.6,"stroke-linejoin":"round","stroke-linecap":"round"});
+  }
+  for (const s of series) s.marker = svg("circle",curve,{r:4.7, fill:s.m.color, stroke:"white","stroke-width":1.8});
+  inspect(selection);
+}
+function setAxis(next) {
+  if (axis === next) return;
+  axis = next;
+  const time = axis === "seconds";
+  byId("attempts").setAttribute("aria-pressed", !time);
+  byId("seconds").setAttribute("aria-pressed", time);
+  byId("reading").textContent = "Each card shows the nearest checkpoint for that method. " +
+    "Success rate and training time are medians across runs at the same number of attempts." +
+    (time ? " The two checkpoints may fall at different times." : "");
+  positions = [...new Set(series.flatMap(s => s.points.map(p => p[axis])))].sort((a,b) => a-b);
+  selection = positions.length-1;
+  curve.setAttribute("aria-valuemin", 0);
+  curve.setAttribute("aria-valuemax", selection);
+  drawCurve();
+}
+function pointAt(ev) {
+  const mouse = ev.clientX - curve.getBoundingClientRect().left;
+  const best = nearest(positions, mouse, xAt);
+  if (best !== selection) inspect(best);
+}
+byId("attempts").addEventListener("click", () => setAxis("episodes"));
+byId("seconds").addEventListener("click", () => setAxis("seconds"));
+curve.addEventListener("pointermove", pointAt);
+curve.addEventListener("pointerdown", pointAt);
+curve.addEventListener("keydown", e => {
+  const actions = {ArrowLeft:selection-1, ArrowDown:selection-1, ArrowRight:selection+1, ArrowUp:selection+1,
+                   Home:0, End:positions.length-1};
+  if (Object.hasOwn(actions,e.key)) { e.preventDefault(); inspect(actions[e.key]); }
+});
+setAxis("episodes");
+new ResizeObserver(drawCurve).observe(curve);
+byId("summary-info").textContent = num(repeatCount) + " runs per method. A run reaches the threshold at the first of three consecutive checkpoints with a success rate of at least " +
+  pct(data.threshold) + ". The table shows medians across runs for success rate, mean error, time and attempts. The range spans the lowest and highest final success rates.";
+for (const m of data.methods) {
+  const s = data.summary.find(row => row.id === m.id);
+  const row = make("tr", byId("results"));
+  const label = make("th", row);
+  label.scope = "row";
+  label.style.setProperty("--color", m.color);
+  make("div", label, m.name, "method");
+  if (m.detail) make("div", label, m.detail, "hint");
+  make("strong", make("td", row), pct(s.success));
+  for (const text of [pct(s.lo)+" – "+pct(s.hi), num(s.mae)+" cm", sec(s.seconds), s.hits+" of "+repeatCount,
+                      s.reachEpisodes === null ? "—" : num(s.reachEpisodes),
+                      s.reachSeconds === null ? "—" : sec(s.reachSeconds)]) make("td", row, text);
+}
+for (const note of data.notes) make("li", byId("notes"), note);
+byId("notes").hidden = !data.notes.length;
+</script>
+</body>
+</html>

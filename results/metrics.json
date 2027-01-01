@@ -1,0 +1,6095 @@
+{
+  "title": "Motion Workshop",
+  "rule": "An attempt counts as a hit if the index fingertip ends within 5 cm of the original target. Each evaluation uses 256 held-out targets with no exploration noise.",
+  "methods": [
+    {
+      "id": "original",
+      "name": "Original goal",
+      "color": "#2563b4",
+      "detail": "The network compares the errors from two attempts with equal and opposite perturbations to estimate how to adjust its weights and reduce the distance to the target."
+    },
+    {
+      "id": "relabel",
+      "name": "Goal relabeling",
+      "color": "#087c66",
+      "detail": "The network uses the point the fingertip reached as its new goal and learns to reproduce the commands that got it there."
+    }
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    47,
+    59
+  ],
+  "threshold": 0.8,
+  "runs": [
+    {
+      "id": "original",
+      "seed": 11,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 64.06810283660889,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.01171875,
+          "mae": 23.024943470954895,
+          "blocked": 0.1171875,
+          "episodes": 3200,
+          "seconds": 0.167016
+        },
+        {
+          "success": 0.0,
+          "mae": 23.689192533493042,
+          "blocked": 0.16015625,
+          "episodes": 6400,
+          "seconds": 0.346914
+        },
+        {
+          "success": 0.00390625,
+          "mae": 23.923325538635254,
+          "blocked": 0.16015625,
+          "episodes": 9600,
+          "seconds": 0.518688
+        },
+        {
+          "success": 0.0,
+          "mae": 23.7079456448555,
+          "blocked": 0.23828125,
+          "episodes": 12800,
+          "seconds": 0.737352
+        },
+        {
+          "success": 0.0390625,
+          "mae": 18.454520404338837,
+          "blocked": 0.10546875,
+          "episodes": 16000,
+          "seconds": 0.947871
+        },
+        {
+          "success": 0.015625,
+          "mae": 20.37615478038788,
+          "blocked": 0.125,
+          "episodes": 19200,
+          "seconds": 1.148963
+        },
+        {
+          "success": 0.0234375,
+          "mae": 17.95496940612793,
+          "blocked": 0.0625,
+          "episodes": 22400,
+          "seconds": 1.296284
+        },
+        {
+          "success": 0.046875,
+          "mae": 19.492065906524658,
+          "blocked": 0.12890625,
+          "episodes": 25600,
+          "seconds": 1.448371
+        },
+        {
+          "success": 0.02734375,
+          "mae": 18.34113299846649,
+          "blocked": 0.08203125,
+          "episodes": 28800,
+          "seconds": 1.63515
+        },
+        {
+          "success": 0.02734375,
+          "mae": 18.917161226272583,
+          "blocked": 0.0703125,
+          "episodes": 32000,
+          "seconds": 1.842292
+        },
+        {
+          "success": 0.02734375,
+          "mae": 19.57049071788788,
+          "blocked": 0.078125,
+          "episodes": 35200,
+          "seconds": 2.038125
+        },
+        {
+          "success": 0.06640625,
+          "mae": 16.447968780994415,
+          "blocked": 0.0390625,
+          "episodes": 38400,
+          "seconds": 2.220662
+        },
+        {
+          "success": 0.10546875,
+          "mae": 14.563366770744324,
+          "blocked": 0.015625,
+          "episodes": 41600,
+          "seconds": 2.352846
+        },
+        {
+          "success": 0.07421875,
+          "mae": 15.551918745040894,
+          "blocked": 0.05859375,
+          "episodes": 44800,
+          "seconds": 2.482307
+        },
+        {
+          "success": 0.1171875,
+          "mae": 14.823044836521149,
+          "blocked": 0.0625,
+          "episodes": 48000,
+          "seconds": 2.617488
+        },
+        {
+          "success": 0.12109375,
+          "mae": 14.733979105949402,
+          "blocked": 0.0625,
+          "episodes": 51200,
+          "seconds": 2.746668
+        },
+        {
+          "success": 0.125,
+          "mae": 13.928686082363129,
+          "blocked": 0.0625,
+          "episodes": 54400,
+          "seconds": 2.886724
+        },
+        {
+          "success": 0.1484375,
+          "mae": 12.925325334072113,
+          "blocked": 0.03515625,
+          "episodes": 57600,
+          "seconds": 3.022842
+        },
+        {
+          "success": 0.078125,
+          "mae": 14.313966035842896,
+          "blocked": 0.07421875,
+          "episodes": 60800,
+          "seconds": 3.158786
+        },
+        {
+          "success": 0.06640625,
+          "mae": 14.102576673030853,
+          "blocked": 0.046875,
+          "episodes": 64000,
+          "seconds": 3.301786
+        },
+        {
+          "success": 0.10546875,
+          "mae": 14.422547817230225,
+          "blocked": 0.0625,
+          "episodes": 67200,
+          "seconds": 3.441567
+        },
+        {
+          "success": 0.078125,
+          "mae": 13.46849650144577,
+          "blocked": 0.015625,
+          "episodes": 70400,
+          "seconds": 3.584491
+        },
+        {
+          "success": 0.12109375,
+          "mae": 11.716674268245697,
+          "blocked": 0.01171875,
+          "episodes": 73600,
+          "seconds": 3.72822
+        },
+        {
+          "success": 0.09375,
+          "mae": 12.229019403457642,
+          "blocked": 0.0234375,
+          "episodes": 76800,
+          "seconds": 3.869448
+        },
+        {
+          "success": 0.15625,
+          "mae": 10.40838211774826,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 3.99939
+        },
+        {
+          "success": 0.28125,
+          "mae": 9.008292853832245,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 4.125665
+        },
+        {
+          "success": 0.125,
+          "mae": 9.646542370319366,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 4.253355
+        },
+        {
+          "success": 0.23828125,
+          "mae": 9.061583876609802,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 4.391794
+        },
+        {
+          "success": 0.21484375,
+          "mae": 8.956236392259598,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.574749
+        },
+        {
+          "success": 0.23046875,
+          "mae": 8.82992148399353,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.698383
+        },
+        {
+          "success": 0.21484375,
+          "mae": 8.061699569225311,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.828013
+        },
+        {
+          "success": 0.2109375,
+          "mae": 7.92369619011879,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.959097
+        },
+        {
+          "success": 0.33203125,
+          "mae": 7.092030346393585,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 5.084681
+        },
+        {
+          "success": 0.3046875,
+          "mae": 7.208357751369476,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 5.211831
+        },
+        {
+          "success": 0.4765625,
+          "mae": 5.946702137589455,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 5.334923
+        },
+        {
+          "success": 0.48046875,
+          "mae": 5.79458549618721,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.459724
+        },
+        {
+          "success": 0.10546875,
+          "mae": 10.271359980106354,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.589188
+        },
+        {
+          "success": 0.29296875,
+          "mae": 6.632739305496216,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.7152
+        },
+        {
+          "success": 0.4140625,
+          "mae": 6.542452424764633,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.844543
+        },
+        {
+          "success": 0.40234375,
+          "mae": 6.352782249450684,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.972578
+        },
+        {
+          "success": 0.3828125,
+          "mae": 6.834577769041061,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 6.10444
+        },
+        {
+          "success": 0.5703125,
+          "mae": 5.0736017525196075,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 6.232036
+        },
+        {
+          "success": 0.51171875,
+          "mae": 5.842415243387222,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.358864
+        },
+        {
+          "success": 0.55859375,
+          "mae": 5.260255932807922,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.486805
+        },
+        {
+          "success": 0.49609375,
+          "mae": 5.606295540928841,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.622418
+        },
+        {
+          "success": 0.6015625,
+          "mae": 5.166873335838318,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.747195
+        },
+        {
+          "success": 0.5859375,
+          "mae": 4.808113723993301,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.880243
+        },
+        {
+          "success": 0.42578125,
+          "mae": 6.22149221599102,
+          "blocked": 0.0078125,
+          "episodes": 153600,
+          "seconds": 7.006376
+        },
+        {
+          "success": 0.625,
+          "mae": 4.797354340553284,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 7.144041
+        },
+        {
+          "success": 0.63671875,
+          "mae": 4.654833674430847,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.303937
+        },
+        {
+          "success": 0.6875,
+          "mae": 4.524742811918259,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.436743
+        },
+        {
+          "success": 0.66015625,
+          "mae": 4.601166397333145,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.567364
+        },
+        {
+          "success": 0.49609375,
+          "mae": 5.325771123170853,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.707553
+        },
+        {
+          "success": 0.4609375,
+          "mae": 5.742980539798737,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.838142
+        },
+        {
+          "success": 0.5703125,
+          "mae": 5.113965272903442,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.973092
+        },
+        {
+          "success": 0.6171875,
+          "mae": 4.6105436980724335,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 8.100584
+        },
+        {
+          "success": 0.58203125,
+          "mae": 5.165508389472961,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 8.246571
+        },
+        {
+          "success": 0.6796875,
+          "mae": 4.5077066868543625,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.381466
+        },
+        {
+          "success": 0.6953125,
+          "mae": 4.5713987201452255,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.528004
+        },
+        {
+          "success": 0.703125,
+          "mae": 4.254334419965744,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.690326
+        },
+        {
+          "success": 0.6875,
+          "mae": 4.277470707893372,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.833257
+        },
+        {
+          "success": 0.72265625,
+          "mae": 4.327747225761414,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.961752
+        },
+        {
+          "success": 0.5390625,
+          "mae": 4.982668906450272,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 9.093642
+        },
+        {
+          "success": 0.71875,
+          "mae": 4.017582535743713,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.220607
+        },
+        {
+          "success": 0.765625,
+          "mae": 3.850170224905014,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.358892
+        },
+        {
+          "success": 0.76953125,
+          "mae": 3.7796013057231903,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.502318
+        },
+        {
+          "success": 0.7890625,
+          "mae": 4.053947329521179,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.632408
+        },
+        {
+          "success": 0.7421875,
+          "mae": 4.034580290317535,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.759711
+        },
+        {
+          "success": 0.68359375,
+          "mae": 4.255532473325729,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.887352
+        },
+        {
+          "success": 0.6953125,
+          "mae": 4.059125110507011,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 10.022106
+        },
+        {
+          "success": 0.74609375,
+          "mae": 3.918616473674774,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.152244
+        },
+        {
+          "success": 0.78515625,
+          "mae": 3.6494027823209763,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.283485
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.842753916978836,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.420326
+        },
+        {
+          "success": 0.69140625,
+          "mae": 4.275921732187271,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.548739
+        },
+        {
+          "success": 0.79296875,
+          "mae": 3.9174512028694153,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.681698
+        },
+        {
+          "success": 0.76171875,
+          "mae": 3.927481919527054,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.81389
+        },
+        {
+          "success": 0.8046875,
+          "mae": 3.734041377902031,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.968909
+        },
+        {
+          "success": 0.79296875,
+          "mae": 3.573232889175415,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.113324
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.657938539981842,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.244962
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.581230714917183,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.382722
+        },
+        {
+          "success": 0.77734375,
+          "mae": 3.705501928925514,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.524009
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.7523724138736725,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.661938
+        },
+        {
+          "success": 0.80859375,
+          "mae": 3.4959036856889725,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 11.805448
+        },
+        {
+          "success": 0.8046875,
+          "mae": 3.415413200855255,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.938787
+        }
+      ]
+    },
+    {
+      "id": "relabel",
+      "seed": 11,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 64.06810283660889,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.03515625,
+          "mae": 16.412056982517242,
+          "blocked": 0.0,
+          "episodes": 3200,
+          "seconds": 0.196952
+        },
+        {
+          "success": 0.19140625,
+          "mae": 8.703550696372986,
+          "blocked": 0.0,
+          "episodes": 6400,
+          "seconds": 0.394693
+        },
+        {
+          "success": 0.5,
+          "mae": 5.940896272659302,
+          "blocked": 0.0,
+          "episodes": 9600,
+          "seconds": 0.591566
+        },
+        {
+          "success": 0.58984375,
+          "mae": 5.517416447401047,
+          "blocked": 0.0,
+          "episodes": 12800,
+          "seconds": 0.77861
+        },
+        {
+          "success": 0.60546875,
+          "mae": 4.8491016030311584,
+          "blocked": 0.0,
+          "episodes": 16000,
+          "seconds": 0.976205
+        },
+        {
+          "success": 0.65234375,
+          "mae": 4.753003269433975,
+          "blocked": 0.0,
+          "episodes": 19200,
+          "seconds": 1.169423
+        },
+        {
+          "success": 0.5390625,
+          "mae": 5.0335220992565155,
+          "blocked": 0.0,
+          "episodes": 22400,
+          "seconds": 1.390746
+        },
+        {
+          "success": 0.7421875,
+          "mae": 3.846912831068039,
+          "blocked": 0.0,
+          "episodes": 25600,
+          "seconds": 1.555281
+        },
+        {
+          "success": 0.69921875,
+          "mae": 4.143253713846207,
+          "blocked": 0.0,
+          "episodes": 28800,
+          "seconds": 1.725755
+        },
+        {
+          "success": 0.7890625,
+          "mae": 3.6609336733818054,
+          "blocked": 0.0,
+          "episodes": 32000,
+          "seconds": 1.920233
+        },
+        {
+          "success": 0.6640625,
+          "mae": 4.278148710727692,
+          "blocked": 0.0,
+          "episodes": 35200,
+          "seconds": 2.117929
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.592623770236969,
+          "blocked": 0.0,
+          "episodes": 38400,
+          "seconds": 2.321262
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.9022041708230972,
+          "blocked": 0.0,
+          "episodes": 41600,
+          "seconds": 2.499983
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.8130825608968735,
+          "blocked": 0.0,
+          "episodes": 44800,
+          "seconds": 2.651752
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.8923241421580315,
+          "blocked": 0.0,
+          "episodes": 48000,
+          "seconds": 2.800693
+        },
+        {
+          "success": 0.89453125,
+          "mae": 3.0169252306222916,
+          "blocked": 0.0,
+          "episodes": 51200,
+          "seconds": 2.948092
+        },
+        {
+          "success": 0.9296875,
+          "mae": 2.559448778629303,
+          "blocked": 0.0,
+          "episodes": 54400,
+          "seconds": 3.087983
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.6973094791173935,
+          "blocked": 0.0,
+          "episodes": 57600,
+          "seconds": 3.234893
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.721824496984482,
+          "blocked": 0.0,
+          "episodes": 60800,
+          "seconds": 3.372699
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.657889947295189,
+          "blocked": 0.0,
+          "episodes": 64000,
+          "seconds": 3.517441
+        },
+        {
+          "success": 0.9609375,
+          "mae": 2.448078617453575,
+          "blocked": 0.0,
+          "episodes": 67200,
+          "seconds": 3.668345
+        },
+        {
+          "success": 0.9609375,
+          "mae": 2.413061447441578,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 3.822128
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.1515175700187683,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.981041
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.1586401388049126,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 4.123665
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.9840983673930168,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 4.264993
+        },
+        {
+          "success": 0.984375,
+          "mae": 2.128797024488449,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 4.400341
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.778569445014,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 4.539447
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8747929483652115,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 4.684471
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.825723610818386,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.8319
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7700830474495888,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.965696
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8790625035762787,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 5.097988
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7865024507045746,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 5.232989
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8009323626756668,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 5.366433
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.683565229177475,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 5.504363
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5822283923625946,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 5.643095
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4739388599991798,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.774744
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5118835493922234,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.906189
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5524083748459816,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 6.038607
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.5390935353934765,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 6.175183
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4081066474318504,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 6.307652
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4540472999215126,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 6.443089
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4271547086536884,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 6.578638
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3997342437505722,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.717563
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3254856690764427,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.852857
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6304071992635727,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.991274
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4818483032286167,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 7.133063
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3840703293681145,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 7.270193
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3644151389598846,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 7.403692
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4010043814778328,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 7.540178
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3102064840495586,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.683037
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3073591515421867,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.833174
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.250830851495266,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.981355
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3091676868498325,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 8.131511
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3590003363788128,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 8.269688
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2552115134894848,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 8.411171
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3208864256739616,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 8.546127
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2989044189453125,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 8.687415
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3209255412220955,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.860947
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.27984918653965,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 9.035463
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2403136119246483,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 9.205304
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4541808515787125,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 9.382268
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.264752633869648,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 9.520849
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2259239330887794,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 9.661902
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2735250405967236,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.808921
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1925997212529182,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.965475
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2025508098304272,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 10.103763
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.2875300832092762,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 10.24049
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2384157627820969,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 10.374731
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.229654811322689,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 10.513332
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2574768625199795,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 10.663108
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2012613005936146,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.800118
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2351424433290958,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.93472
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2309934943914413,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 11.074663
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2279713526368141,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 11.21235
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1349448934197426,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 11.34916
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.136052142828703,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 11.493333
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1243825778365135,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 11.6872
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1004548519849777,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.833442
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1585751548409462,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.980194
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1036467738449574,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 12.132175
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1384935118258,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 12.271157
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1013412848114967,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 12.408827
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.0869757272303104,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 12.558976
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.101443823426962,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 12.694642
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "seed": 23,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 66.9251561164856,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.0234375,
+          "mae": 25.453996658325195,
+          "blocked": 0.1953125,
+          "episodes": 3200,
+          "seconds": 0.140322
+        },
+        {
+          "success": 0.00390625,
+          "mae": 23.98422062397003,
+          "blocked": 0.1796875,
+          "episodes": 6400,
+          "seconds": 0.288487
+        },
+        {
+          "success": 0.0,
+          "mae": 22.508490085601807,
+          "blocked": 0.21875,
+          "episodes": 9600,
+          "seconds": 0.460006
+        },
+        {
+          "success": 0.00390625,
+          "mae": 21.24108374118805,
+          "blocked": 0.1875,
+          "episodes": 12800,
+          "seconds": 0.602816
+        },
+        {
+          "success": 0.02734375,
+          "mae": 18.371546268463135,
+          "blocked": 0.12109375,
+          "episodes": 16000,
+          "seconds": 0.741758
+        },
+        {
+          "success": 0.00390625,
+          "mae": 20.529788732528687,
+          "blocked": 0.1484375,
+          "episodes": 19200,
+          "seconds": 0.991581
+        },
+        {
+          "success": 0.0,
+          "mae": 21.847718954086304,
+          "blocked": 0.22265625,
+          "episodes": 22400,
+          "seconds": 1.23603
+        },
+        {
+          "success": 0.0234375,
+          "mae": 17.82318204641342,
+          "blocked": 0.12890625,
+          "episodes": 25600,
+          "seconds": 1.457196
+        },
+        {
+          "success": 0.015625,
+          "mae": 19.6993350982666,
+          "blocked": 0.14453125,
+          "episodes": 28800,
+          "seconds": 1.672751
+        },
+        {
+          "success": 0.02734375,
+          "mae": 18.384699523448944,
+          "blocked": 0.0546875,
+          "episodes": 32000,
+          "seconds": 1.802636
+        },
+        {
+          "success": 0.078125,
+          "mae": 14.378902316093445,
+          "blocked": 0.1171875,
+          "episodes": 35200,
+          "seconds": 1.931718
+        },
+        {
+          "success": 0.03515625,
+          "mae": 15.70696234703064,
+          "blocked": 0.0546875,
+          "episodes": 38400,
+          "seconds": 2.072987
+        },
+        {
+          "success": 0.03125,
+          "mae": 16.490130126476288,
+          "blocked": 0.08984375,
+          "episodes": 41600,
+          "seconds": 2.199995
+        },
+        {
+          "success": 0.046875,
+          "mae": 14.33018445968628,
+          "blocked": 0.046875,
+          "episodes": 44800,
+          "seconds": 2.326442
+        },
+        {
+          "success": 0.01171875,
+          "mae": 15.513360500335693,
+          "blocked": 0.05078125,
+          "episodes": 48000,
+          "seconds": 2.451829
+        },
+        {
+          "success": 0.02734375,
+          "mae": 14.997395873069763,
+          "blocked": 0.05859375,
+          "episodes": 51200,
+          "seconds": 2.584343
+        },
+        {
+          "success": 0.0625,
+          "mae": 13.811153173446655,
+          "blocked": 0.0390625,
+          "episodes": 54400,
+          "seconds": 2.708106
+        },
+        {
+          "success": 0.02734375,
+          "mae": 16.997212171554565,
+          "blocked": 0.02734375,
+          "episodes": 57600,
+          "seconds": 2.833439
+        },
+        {
+          "success": 0.08203125,
+          "mae": 12.202396243810654,
+          "blocked": 0.00390625,
+          "episodes": 60800,
+          "seconds": 2.958956
+        },
+        {
+          "success": 0.07421875,
+          "mae": 12.817004323005676,
+          "blocked": 0.0078125,
+          "episodes": 64000,
+          "seconds": 3.089492
+        },
+        {
+          "success": 0.046875,
+          "mae": 16.570308804512024,
+          "blocked": 0.0078125,
+          "episodes": 67200,
+          "seconds": 3.216613
+        },
+        {
+          "success": 0.0546875,
+          "mae": 16.031751036643982,
+          "blocked": 0.0703125,
+          "episodes": 70400,
+          "seconds": 3.341163
+        },
+        {
+          "success": 0.1015625,
+          "mae": 13.178402185440063,
+          "blocked": 0.01171875,
+          "episodes": 73600,
+          "seconds": 3.470668
+        },
+        {
+          "success": 0.078125,
+          "mae": 12.662538886070251,
+          "blocked": 0.0078125,
+          "episodes": 76800,
+          "seconds": 3.595025
+        },
+        {
+          "success": 0.1640625,
+          "mae": 11.457937210798264,
+          "blocked": 0.00390625,
+          "episodes": 80000,
+          "seconds": 3.721836
+        },
+        {
+          "success": 0.03515625,
+          "mae": 14.706505835056305,
+          "blocked": 0.01171875,
+          "episodes": 83200,
+          "seconds": 3.849021
+        },
+        {
+          "success": 0.13671875,
+          "mae": 11.138904094696045,
+          "blocked": 0.00390625,
+          "episodes": 86400,
+          "seconds": 3.976274
+        },
+        {
+          "success": 0.11328125,
+          "mae": 10.970906913280487,
+          "blocked": 0.00390625,
+          "episodes": 89600,
+          "seconds": 4.110981
+        },
+        {
+          "success": 0.17578125,
+          "mae": 11.347700655460358,
+          "blocked": 0.00390625,
+          "episodes": 92800,
+          "seconds": 4.244211
+        },
+        {
+          "success": 0.1171875,
+          "mae": 11.440059542655945,
+          "blocked": 0.00390625,
+          "episodes": 96000,
+          "seconds": 4.401595
+        },
+        {
+          "success": 0.18359375,
+          "mae": 10.384812951087952,
+          "blocked": 0.0078125,
+          "episodes": 99200,
+          "seconds": 4.595524
+        },
+        {
+          "success": 0.3046875,
+          "mae": 9.027859568595886,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.728692
+        },
+        {
+          "success": 0.19140625,
+          "mae": 9.322217106819153,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.86371
+        },
+        {
+          "success": 0.2578125,
+          "mae": 9.06539186835289,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.995379
+        },
+        {
+          "success": 0.23828125,
+          "mae": 9.118412435054779,
+          "blocked": 0.00390625,
+          "episodes": 112000,
+          "seconds": 5.12882
+        },
+        {
+          "success": 0.20703125,
+          "mae": 9.917759895324707,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.264923
+        },
+        {
+          "success": 0.13671875,
+          "mae": 9.6174456179142,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.401402
+        },
+        {
+          "success": 0.2421875,
+          "mae": 9.472063183784485,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.536203
+        },
+        {
+          "success": 0.23046875,
+          "mae": 9.76245254278183,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.672842
+        },
+        {
+          "success": 0.23828125,
+          "mae": 8.986718207597733,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.813475
+        },
+        {
+          "success": 0.30859375,
+          "mae": 8.405891805887222,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.947033
+        },
+        {
+          "success": 0.390625,
+          "mae": 7.606559991836548,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 6.076289
+        },
+        {
+          "success": 0.40625,
+          "mae": 7.558668404817581,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.207561
+        },
+        {
+          "success": 0.3671875,
+          "mae": 7.604328542947769,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.33324
+        },
+        {
+          "success": 0.421875,
+          "mae": 7.12936744093895,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.459479
+        },
+        {
+          "success": 0.35546875,
+          "mae": 7.641540467739105,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.597388
+        },
+        {
+          "success": 0.4921875,
+          "mae": 6.952330470085144,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.724662
+        },
+        {
+          "success": 0.40625,
+          "mae": 7.488393783569336,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.848964
+        },
+        {
+          "success": 0.3203125,
+          "mae": 8.273612707853317,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.975895
+        },
+        {
+          "success": 0.34765625,
+          "mae": 8.144470304250717,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.099383
+        },
+        {
+          "success": 0.5078125,
+          "mae": 7.160641252994537,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.232604
+        },
+        {
+          "success": 0.453125,
+          "mae": 7.300490140914917,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.35929
+        },
+        {
+          "success": 0.484375,
+          "mae": 7.171603292226791,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.48424
+        },
+        {
+          "success": 0.55859375,
+          "mae": 6.430477648973465,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.613243
+        },
+        {
+          "success": 0.55078125,
+          "mae": 6.685964018106461,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.73908
+        },
+        {
+          "success": 0.55078125,
+          "mae": 6.483781337738037,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.86804
+        },
+        {
+          "success": 0.4765625,
+          "mae": 6.758691370487213,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 7.993685
+        },
+        {
+          "success": 0.515625,
+          "mae": 6.293784826993942,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.120032
+        },
+        {
+          "success": 0.5390625,
+          "mae": 6.268212199211121,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.244118
+        },
+        {
+          "success": 0.61328125,
+          "mae": 5.868449434638023,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.371574
+        },
+        {
+          "success": 0.5625,
+          "mae": 5.946296080946922,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.504386
+        },
+        {
+          "success": 0.6015625,
+          "mae": 5.826305225491524,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.629093
+        },
+        {
+          "success": 0.65625,
+          "mae": 5.755983293056488,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.760528
+        },
+        {
+          "success": 0.6015625,
+          "mae": 5.671214312314987,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 8.890784
+        },
+        {
+          "success": 0.6328125,
+          "mae": 5.75147345662117,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.020313
+        },
+        {
+          "success": 0.66015625,
+          "mae": 5.3291670978069305,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.144936
+        },
+        {
+          "success": 0.63671875,
+          "mae": 5.600038915872574,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.279292
+        },
+        {
+          "success": 0.66796875,
+          "mae": 5.302904546260834,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.419244
+        },
+        {
+          "success": 0.640625,
+          "mae": 5.527028441429138,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.564557
+        },
+        {
+          "success": 0.65625,
+          "mae": 5.357162281870842,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 9.70046
+        },
+        {
+          "success": 0.67578125,
+          "mae": 4.937543720006943,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 9.836981
+        },
+        {
+          "success": 0.6796875,
+          "mae": 4.881386458873749,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 9.962769
+        },
+        {
+          "success": 0.71484375,
+          "mae": 5.056952685117722,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.092714
+        },
+        {
+          "success": 0.6953125,
+          "mae": 4.814708977937698,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.218004
+        },
+        {
+          "success": 0.73046875,
+          "mae": 4.500138014554977,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.351495
+        },
+        {
+          "success": 0.72265625,
+          "mae": 4.690136760473251,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.479612
+        },
+        {
+          "success": 0.75,
+          "mae": 4.3564945459365845,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.611291
+        },
+        {
+          "success": 0.69140625,
+          "mae": 4.711540415883064,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 10.736844
+        },
+        {
+          "success": 0.7578125,
+          "mae": 3.935547173023224,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 10.870531
+        },
+        {
+          "success": 0.7578125,
+          "mae": 3.82382832467556,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 10.99947
+        },
+        {
+          "success": 0.77734375,
+          "mae": 3.6025304347276688,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.123895
+        },
+        {
+          "success": 0.8046875,
+          "mae": 3.50823812186718,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.250293
+        },
+        {
+          "success": 0.8125,
+          "mae": 3.4365400671958923,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 11.377386
+        },
+        {
+          "success": 0.82421875,
+          "mae": 3.2836154103279114,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.503476
+        }
+      ]
+    },
+    {
+      "id": "relabel",
+      "seed": 23,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 66.9251561164856,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.05078125,
+          "mae": 15.03450870513916,
+          "blocked": 0.0,
+          "episodes": 3200,
+          "seconds": 0.155019
+        },
+        {
+          "success": 0.19921875,
+          "mae": 8.386798948049545,
+          "blocked": 0.0,
+          "episodes": 6400,
+          "seconds": 0.305898
+        },
+        {
+          "success": 0.4375,
+          "mae": 6.432444602251053,
+          "blocked": 0.00390625,
+          "episodes": 9600,
+          "seconds": 0.56807
+        },
+        {
+          "success": 0.54296875,
+          "mae": 5.480853095650673,
+          "blocked": 0.0,
+          "episodes": 12800,
+          "seconds": 0.790642
+        },
+        {
+          "success": 0.609375,
+          "mae": 4.715418070554733,
+          "blocked": 0.0,
+          "episodes": 16000,
+          "seconds": 0.939357
+        },
+        {
+          "success": 0.55078125,
+          "mae": 5.352076515555382,
+          "blocked": 0.0,
+          "episodes": 19200,
+          "seconds": 1.123871
+        },
+        {
+          "success": 0.62109375,
+          "mae": 4.724154621362686,
+          "blocked": 0.0,
+          "episodes": 22400,
+          "seconds": 1.386289
+        },
+        {
+          "success": 0.71484375,
+          "mae": 4.097912088036537,
+          "blocked": 0.0,
+          "episodes": 25600,
+          "seconds": 1.633298
+        },
+        {
+          "success": 0.7265625,
+          "mae": 3.7867698818445206,
+          "blocked": 0.0,
+          "episodes": 28800,
+          "seconds": 1.869377
+        },
+        {
+          "success": 0.87890625,
+          "mae": 2.967049926519394,
+          "blocked": 0.0,
+          "episodes": 32000,
+          "seconds": 2.028203
+        },
+        {
+          "success": 0.890625,
+          "mae": 3.064824268221855,
+          "blocked": 0.0,
+          "episodes": 35200,
+          "seconds": 2.166465
+        },
+        {
+          "success": 0.83203125,
+          "mae": 3.2991185784339905,
+          "blocked": 0.0,
+          "episodes": 38400,
+          "seconds": 2.309529
+        },
+        {
+          "success": 0.859375,
+          "mae": 2.995440736413002,
+          "blocked": 0.0,
+          "episodes": 41600,
+          "seconds": 2.442892
+        },
+        {
+          "success": 0.85546875,
+          "mae": 3.307665139436722,
+          "blocked": 0.0,
+          "episodes": 44800,
+          "seconds": 2.577155
+        },
+        {
+          "success": 0.84765625,
+          "mae": 3.427255153656006,
+          "blocked": 0.0,
+          "episodes": 48000,
+          "seconds": 2.713104
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.7250703424215317,
+          "blocked": 0.0,
+          "episodes": 51200,
+          "seconds": 2.842479
+        },
+        {
+          "success": 0.89453125,
+          "mae": 2.796608954668045,
+          "blocked": 0.0,
+          "episodes": 54400,
+          "seconds": 2.979917
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.4728577584028244,
+          "blocked": 0.0,
+          "episodes": 57600,
+          "seconds": 3.111983
+        },
+        {
+          "success": 0.90625,
+          "mae": 2.7060803025960922,
+          "blocked": 0.0,
+          "episodes": 60800,
+          "seconds": 3.244887
+        },
+        {
+          "success": 0.9375,
+          "mae": 2.530789002776146,
+          "blocked": 0.0,
+          "episodes": 64000,
+          "seconds": 3.376068
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.1235229447484016,
+          "blocked": 0.0,
+          "episodes": 67200,
+          "seconds": 3.510638
+        },
+        {
+          "success": 0.96484375,
+          "mae": 2.276040241122246,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 3.645766
+        },
+        {
+          "success": 0.94921875,
+          "mae": 2.3715339601039886,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.785757
+        },
+        {
+          "success": 0.95703125,
+          "mae": 2.0949725061655045,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.918407
+        },
+        {
+          "success": 0.98046875,
+          "mae": 2.0410099998116493,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 4.051109
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8314650282263756,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 4.181388
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.9521918147802353,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 4.321184
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.8824120983481407,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 4.461119
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.9374635070562363,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.604929
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8144149333238602,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.742546
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8424579873681068,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.885975
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.7733607441186905,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 5.02647
+        },
+        {
+          "success": 0.96875,
+          "mae": 1.6368743032217026,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 5.182241
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.7179729416966438,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 5.344281
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6540005803108215,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 5.493648
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.543344184756279,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.633407
+        },
+        {
+          "success": 0.96484375,
+          "mae": 1.603817567229271,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.773791
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.6810586676001549,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.916796
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5037809498608112,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 6.057556
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.618139073252678,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 6.200853
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5359507873654366,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 6.342659
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4831526204943657,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 6.486925
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.6839411109685898,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.633092
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.7845816910266876,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.774658
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.5606884844601154,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.907091
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5510929748415947,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 7.042054
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.322814915329218,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 7.178862
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.473848894238472,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 7.313879
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.4368611387908459,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 7.448313
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3044769875705242,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.585364
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.512656919658184,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.72215
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3634512200951576,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.856065
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2987267225980759,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.989351
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.333879493176937,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 8.135174
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2887738645076752,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 8.269173
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.5354210510849953,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 8.401021
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4781689271330833,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 8.534912
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3077630661427975,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.670247
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3194262981414795,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.802498
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3463979586958885,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.936544
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2153235264122486,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 9.070747
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2367743998765945,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 9.205994
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2173742055892944,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 9.340767
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.277306117117405,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.488135
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2484720908105373,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.624489
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2538518756628036,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.759
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.261611096560955,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.900189
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1613372713327408,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 10.049287
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1845185421407223,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 10.199727
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1620929464697838,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 10.338261
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.165904849767685,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.474285
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.15880211815238,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.613221
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1487169191241264,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.746532
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1710325255990028,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.882429
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1257283389568329,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 11.018148
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.268488634377718,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 11.155591
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1992806568741798,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 11.291244
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.0690871626138687,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.426383
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.151643879711628,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.580772
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1399355717003345,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.71645
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.0983101092278957,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.847624
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.0954104363918304,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.985736
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1030085384845734,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 12.122885
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.095785479992628,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 12.263016
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "seed": 37,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 62.46650218963623,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.0078125,
+          "mae": 22.205959260463715,
+          "blocked": 0.1015625,
+          "episodes": 3200,
+          "seconds": 0.131246
+        },
+        {
+          "success": 0.00390625,
+          "mae": 22.5995272397995,
+          "blocked": 0.22265625,
+          "episodes": 6400,
+          "seconds": 0.263118
+        },
+        {
+          "success": 0.00390625,
+          "mae": 21.739885210990906,
+          "blocked": 0.203125,
+          "episodes": 9600,
+          "seconds": 0.392384
+        },
+        {
+          "success": 0.0078125,
+          "mae": 24.135535955429077,
+          "blocked": 0.16015625,
+          "episodes": 12800,
+          "seconds": 0.520966
+        },
+        {
+          "success": 0.00390625,
+          "mae": 21.049249172210693,
+          "blocked": 0.16796875,
+          "episodes": 16000,
+          "seconds": 0.650098
+        },
+        {
+          "success": 0.0078125,
+          "mae": 23.44663143157959,
+          "blocked": 0.234375,
+          "episodes": 19200,
+          "seconds": 0.776311
+        },
+        {
+          "success": 0.0,
+          "mae": 20.38453370332718,
+          "blocked": 0.2109375,
+          "episodes": 22400,
+          "seconds": 0.901668
+        },
+        {
+          "success": 0.00390625,
+          "mae": 19.873514771461487,
+          "blocked": 0.16015625,
+          "episodes": 25600,
+          "seconds": 1.034237
+        },
+        {
+          "success": 0.01171875,
+          "mae": 17.589204013347626,
+          "blocked": 0.12109375,
+          "episodes": 28800,
+          "seconds": 1.161141
+        },
+        {
+          "success": 0.01953125,
+          "mae": 17.217110097408295,
+          "blocked": 0.18359375,
+          "episodes": 32000,
+          "seconds": 1.289024
+        },
+        {
+          "success": 0.00390625,
+          "mae": 18.079575896263123,
+          "blocked": 0.1171875,
+          "episodes": 35200,
+          "seconds": 1.418629
+        },
+        {
+          "success": 0.0078125,
+          "mae": 15.418481826782227,
+          "blocked": 0.09765625,
+          "episodes": 38400,
+          "seconds": 1.548539
+        },
+        {
+          "success": 0.0,
+          "mae": 17.096269130706787,
+          "blocked": 0.10546875,
+          "episodes": 41600,
+          "seconds": 1.6782
+        },
+        {
+          "success": 0.0390625,
+          "mae": 14.008235931396484,
+          "blocked": 0.09375,
+          "episodes": 44800,
+          "seconds": 1.80917
+        },
+        {
+          "success": 0.04296875,
+          "mae": 14.485391974449158,
+          "blocked": 0.046875,
+          "episodes": 48000,
+          "seconds": 1.943126
+        },
+        {
+          "success": 0.02734375,
+          "mae": 15.172672271728516,
+          "blocked": 0.0078125,
+          "episodes": 51200,
+          "seconds": 2.076811
+        },
+        {
+          "success": 0.0078125,
+          "mae": 15.835779905319214,
+          "blocked": 0.1015625,
+          "episodes": 54400,
+          "seconds": 2.207548
+        },
+        {
+          "success": 0.03515625,
+          "mae": 13.441750407218933,
+          "blocked": 0.078125,
+          "episodes": 57600,
+          "seconds": 2.342801
+        },
+        {
+          "success": 0.02734375,
+          "mae": 15.084433555603027,
+          "blocked": 0.09375,
+          "episodes": 60800,
+          "seconds": 2.475185
+        },
+        {
+          "success": 0.140625,
+          "mae": 10.672882944345474,
+          "blocked": 0.01171875,
+          "episodes": 64000,
+          "seconds": 2.60514
+        },
+        {
+          "success": 0.12109375,
+          "mae": 10.999990999698639,
+          "blocked": 0.01171875,
+          "episodes": 67200,
+          "seconds": 2.734632
+        },
+        {
+          "success": 0.171875,
+          "mae": 9.774112701416016,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 2.862328
+        },
+        {
+          "success": 0.1015625,
+          "mae": 10.334213078022003,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.003209
+        },
+        {
+          "success": 0.08984375,
+          "mae": 12.04691231250763,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.140232
+        },
+        {
+          "success": 0.0546875,
+          "mae": 11.569389700889587,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 3.276175
+        },
+        {
+          "success": 0.05859375,
+          "mae": 12.152528762817383,
+          "blocked": 0.00390625,
+          "episodes": 83200,
+          "seconds": 3.405542
+        },
+        {
+          "success": 0.09765625,
+          "mae": 12.061557173728943,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 3.541397
+        },
+        {
+          "success": 0.109375,
+          "mae": 9.967856109142303,
+          "blocked": 0.03515625,
+          "episodes": 89600,
+          "seconds": 3.674514
+        },
+        {
+          "success": 0.14453125,
+          "mae": 9.63996946811676,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 3.810444
+        },
+        {
+          "success": 0.16796875,
+          "mae": 9.529504925012589,
+          "blocked": 0.00390625,
+          "episodes": 96000,
+          "seconds": 3.942693
+        },
+        {
+          "success": 0.23828125,
+          "mae": 7.119092345237732,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.073239
+        },
+        {
+          "success": 0.31640625,
+          "mae": 6.486663967370987,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.199879
+        },
+        {
+          "success": 0.51171875,
+          "mae": 5.561724305152893,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.325808
+        },
+        {
+          "success": 0.40625,
+          "mae": 6.156399101018906,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.452415
+        },
+        {
+          "success": 0.30859375,
+          "mae": 9.762376546859741,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 4.58166
+        },
+        {
+          "success": 0.328125,
+          "mae": 6.568636000156403,
+          "blocked": 0.0078125,
+          "episodes": 115200,
+          "seconds": 4.706932
+        },
+        {
+          "success": 0.51953125,
+          "mae": 5.174584314227104,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 4.834514
+        },
+        {
+          "success": 0.61328125,
+          "mae": 4.765252768993378,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 4.963433
+        },
+        {
+          "success": 0.6484375,
+          "mae": 4.737129062414169,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.089425
+        },
+        {
+          "success": 0.546875,
+          "mae": 5.163516476750374,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.221121
+        },
+        {
+          "success": 0.60546875,
+          "mae": 4.740830883383751,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.347667
+        },
+        {
+          "success": 0.65234375,
+          "mae": 4.812966287136078,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 5.476148
+        },
+        {
+          "success": 0.42578125,
+          "mae": 5.629117786884308,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 5.646547
+        },
+        {
+          "success": 0.5859375,
+          "mae": 4.729842767119408,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 5.771648
+        },
+        {
+          "success": 0.7578125,
+          "mae": 3.9557717740535736,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 5.898562
+        },
+        {
+          "success": 0.7265625,
+          "mae": 3.986043483018875,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.024537
+        },
+        {
+          "success": 0.57421875,
+          "mae": 4.935479909181595,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.153416
+        },
+        {
+          "success": 0.6796875,
+          "mae": 4.495368152856827,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.283634
+        },
+        {
+          "success": 0.70703125,
+          "mae": 4.337594658136368,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.420216
+        },
+        {
+          "success": 0.7109375,
+          "mae": 4.163234308362007,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 6.551761
+        },
+        {
+          "success": 0.72265625,
+          "mae": 4.01066467165947,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 6.68949
+        },
+        {
+          "success": 0.74609375,
+          "mae": 3.921090066432953,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 6.818968
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.80982905626297,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 6.947351
+        },
+        {
+          "success": 0.7578125,
+          "mae": 3.7804588675498962,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.078119
+        },
+        {
+          "success": 0.6328125,
+          "mae": 4.324710741639137,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.237108
+        },
+        {
+          "success": 0.6953125,
+          "mae": 4.006481915712357,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.407142
+        },
+        {
+          "success": 0.83984375,
+          "mae": 3.39646153151989,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 7.575306
+        },
+        {
+          "success": 0.8515625,
+          "mae": 3.4374259412288666,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 7.715958
+        },
+        {
+          "success": 0.80078125,
+          "mae": 3.322833776473999,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 7.878223
+        },
+        {
+          "success": 0.83984375,
+          "mae": 3.3274218440055847,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.036147
+        },
+        {
+          "success": 0.85546875,
+          "mae": 3.0730564147233963,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.186453
+        },
+        {
+          "success": 0.87109375,
+          "mae": 2.916051261126995,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.350791
+        },
+        {
+          "success": 0.84765625,
+          "mae": 3.1276848167181015,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.501112
+        },
+        {
+          "success": 0.86328125,
+          "mae": 3.024529665708542,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 8.649238
+        },
+        {
+          "success": 0.8515625,
+          "mae": 3.0473366379737854,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 8.781866
+        },
+        {
+          "success": 0.80859375,
+          "mae": 3.455621749162674,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 8.910629
+        },
+        {
+          "success": 0.82421875,
+          "mae": 3.385308012366295,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.089487
+        },
+        {
+          "success": 0.84375,
+          "mae": 3.2963745296001434,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.229038
+        },
+        {
+          "success": 0.86328125,
+          "mae": 3.1337641179561615,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.364721
+        },
+        {
+          "success": 0.87890625,
+          "mae": 2.8388354927301407,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 9.616683
+        },
+        {
+          "success": 0.875,
+          "mae": 2.7868088334798813,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 9.825535
+        },
+        {
+          "success": 0.86328125,
+          "mae": 2.99288984388113,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.022035
+        },
+        {
+          "success": 0.88671875,
+          "mae": 2.7351805940270424,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.194433
+        },
+        {
+          "success": 0.88671875,
+          "mae": 2.6585133746266365,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.350421
+        },
+        {
+          "success": 0.890625,
+          "mae": 2.7080196887254715,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.482403
+        },
+        {
+          "success": 0.890625,
+          "mae": 2.642962336540222,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.614913
+        },
+        {
+          "success": 0.8828125,
+          "mae": 2.6937825605273247,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.74717
+        },
+        {
+          "success": 0.90234375,
+          "mae": 2.5735974311828613,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 10.879363
+        },
+        {
+          "success": 0.89453125,
+          "mae": 2.556513622403145,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.029907
+        },
+        {
+          "success": 0.8828125,
+          "mae": 2.557166665792465,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.172896
+        },
+        {
+          "success": 0.90625,
+          "mae": 2.655213885009289,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.328524
+        },
+        {
+          "success": 0.890625,
+          "mae": 2.514769323170185,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.469939
+        },
+        {
+          "success": 0.91015625,
+          "mae": 2.4945979937911034,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 11.617439
+        },
+        {
+          "success": 0.90625,
+          "mae": 2.4621792137622833,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.759718
+        }
+      ]
+    },
+    {
+      "id": "relabel",
+      "seed": 37,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 62.46650218963623,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.04296875,
+          "mae": 16.415885090827942,
+          "blocked": 0.0,
+          "episodes": 3200,
+          "seconds": 0.13845
+        },
+        {
+          "success": 0.19140625,
+          "mae": 8.804282546043396,
+          "blocked": 0.00390625,
+          "episodes": 6400,
+          "seconds": 0.27505
+        },
+        {
+          "success": 0.58203125,
+          "mae": 5.4802678525447845,
+          "blocked": 0.0,
+          "episodes": 9600,
+          "seconds": 0.411974
+        },
+        {
+          "success": 0.59765625,
+          "mae": 5.542617663741112,
+          "blocked": 0.0,
+          "episodes": 12800,
+          "seconds": 0.54924
+        },
+        {
+          "success": 0.6328125,
+          "mae": 4.770367592573166,
+          "blocked": 0.0,
+          "episodes": 16000,
+          "seconds": 0.69907
+        },
+        {
+          "success": 0.61328125,
+          "mae": 4.971323162317276,
+          "blocked": 0.0,
+          "episodes": 19200,
+          "seconds": 0.837827
+        },
+        {
+          "success": 0.58203125,
+          "mae": 5.14012947678566,
+          "blocked": 0.0,
+          "episodes": 22400,
+          "seconds": 0.970899
+        },
+        {
+          "success": 0.75,
+          "mae": 4.134731367230415,
+          "blocked": 0.0,
+          "episodes": 25600,
+          "seconds": 1.110215
+        },
+        {
+          "success": 0.671875,
+          "mae": 4.595879465341568,
+          "blocked": 0.0,
+          "episodes": 28800,
+          "seconds": 1.251611
+        },
+        {
+          "success": 0.69140625,
+          "mae": 3.993062302470207,
+          "blocked": 0.0,
+          "episodes": 32000,
+          "seconds": 1.394779
+        },
+        {
+          "success": 0.73828125,
+          "mae": 3.9083413779735565,
+          "blocked": 0.0,
+          "episodes": 35200,
+          "seconds": 1.531218
+        },
+        {
+          "success": 0.8203125,
+          "mae": 3.236474096775055,
+          "blocked": 0.0,
+          "episodes": 38400,
+          "seconds": 1.669311
+        },
+        {
+          "success": 0.7109375,
+          "mae": 4.106459766626358,
+          "blocked": 0.0,
+          "episodes": 41600,
+          "seconds": 1.805919
+        },
+        {
+          "success": 0.8515625,
+          "mae": 3.0270513147115707,
+          "blocked": 0.0,
+          "episodes": 44800,
+          "seconds": 1.94422
+        },
+        {
+          "success": 0.85546875,
+          "mae": 3.1651590019464493,
+          "blocked": 0.0,
+          "episodes": 48000,
+          "seconds": 2.085843
+        },
+        {
+          "success": 0.890625,
+          "mae": 2.7893051505088806,
+          "blocked": 0.0,
+          "episodes": 51200,
+          "seconds": 2.222385
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.656341716647148,
+          "blocked": 0.0,
+          "episodes": 54400,
+          "seconds": 2.366156
+        },
+        {
+          "success": 0.94140625,
+          "mae": 2.551095560193062,
+          "blocked": 0.0,
+          "episodes": 57600,
+          "seconds": 2.502992
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.5474509224295616,
+          "blocked": 0.0,
+          "episodes": 60800,
+          "seconds": 2.642027
+        },
+        {
+          "success": 0.9296875,
+          "mae": 2.3206451907753944,
+          "blocked": 0.0,
+          "episodes": 64000,
+          "seconds": 2.784303
+        },
+        {
+          "success": 0.94921875,
+          "mae": 2.5074947625398636,
+          "blocked": 0.0,
+          "episodes": 67200,
+          "seconds": 2.921173
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.316579781472683,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 3.06182
+        },
+        {
+          "success": 0.9609375,
+          "mae": 2.2117886692285538,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.198258
+        },
+        {
+          "success": 0.95703125,
+          "mae": 2.0600952208042145,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.337116
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.224545180797577,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 3.471317
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.5389090180397034,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 3.610768
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.9724022597074509,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 3.753379
+        },
+        {
+          "success": 0.96875,
+          "mae": 2.2226810455322266,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 3.892029
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.8245406448841095,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.030942
+        },
+        {
+          "success": 0.96484375,
+          "mae": 1.8945541232824326,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.191951
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.7653103917837143,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.328535
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.8913030624389648,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.46664
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6811907291412354,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.606353
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.689283549785614,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.739025
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5548497438430786,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 4.874178
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.636870950460434,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.010648
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6960285604000092,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.146474
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.8691767007112503,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.284886
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6508309170603752,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.420542
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6169879585504532,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.559784
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.4817782677710056,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.695308
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5638621523976326,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 5.828798
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4596477150917053,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 5.965187
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5186667442321777,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.101171
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4270746149122715,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.237809
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.4394795522093773,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.369655
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5467607416212559,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.508124
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.50357186794281,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.647428
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4209759421646595,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.79038
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5115522779524326,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 6.93073
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4252517372369766,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.072455
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.389461662620306,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.216728
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3833234086632729,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.358821
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3889344409108162,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.500831
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4426758512854576,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.642283
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4007175341248512,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.821099
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.423732377588749,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 7.989202
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.432075072079897,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.149149
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.267914567142725,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.314004
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4141835272312164,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.50144
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2567980214953423,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.661162
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2320216745138168,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.813204
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2158449739217758,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.968331
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3346074149012566,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.150215
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3489334844052792,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.286658
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3377422466874123,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.476086
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2761589139699936,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.714134
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3147534802556038,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.857441
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3163655065000057,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 10.00278
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.191580668091774,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 10.249976
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2294751591980457,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.452092
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2764351442456245,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.686343
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2023177929222584,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.940384
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2190714478492737,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 11.085187
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2252185493707657,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 11.223861
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.157684065401554,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 11.360316
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1638447642326355,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 11.499044
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2099375016987324,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.645523
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1401386931538582,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.789195
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.290819887071848,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.929752
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1952242814004421,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 12.088991
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1507581919431686,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 12.229477
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1615104041993618,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 12.372285
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1098820716142654,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 12.527153
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "seed": 47,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 65.56711196899414,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.01171875,
+          "mae": 25.10368824005127,
+          "blocked": 0.1953125,
+          "episodes": 3200,
+          "seconds": 0.135703
+        },
+        {
+          "success": 0.0078125,
+          "mae": 23.372963070869446,
+          "blocked": 0.2421875,
+          "episodes": 6400,
+          "seconds": 0.282013
+        },
+        {
+          "success": 0.015625,
+          "mae": 26.079532504081726,
+          "blocked": 0.28125,
+          "episodes": 9600,
+          "seconds": 0.475296
+        },
+        {
+          "success": 0.0078125,
+          "mae": 20.002375543117523,
+          "blocked": 0.09375,
+          "episodes": 12800,
+          "seconds": 0.641464
+        },
+        {
+          "success": 0.0,
+          "mae": 19.278234243392944,
+          "blocked": 0.05859375,
+          "episodes": 16000,
+          "seconds": 0.789924
+        },
+        {
+          "success": 0.0,
+          "mae": 20.510247349739075,
+          "blocked": 0.1875,
+          "episodes": 19200,
+          "seconds": 0.929533
+        },
+        {
+          "success": 0.02734375,
+          "mae": 18.702489137649536,
+          "blocked": 0.16796875,
+          "episodes": 22400,
+          "seconds": 1.079288
+        },
+        {
+          "success": 0.0234375,
+          "mae": 17.23458170890808,
+          "blocked": 0.15234375,
+          "episodes": 25600,
+          "seconds": 1.2117
+        },
+        {
+          "success": 0.015625,
+          "mae": 17.304709553718567,
+          "blocked": 0.140625,
+          "episodes": 28800,
+          "seconds": 1.345534
+        },
+        {
+          "success": 0.01953125,
+          "mae": 16.237622499465942,
+          "blocked": 0.10546875,
+          "episodes": 32000,
+          "seconds": 1.473459
+        },
+        {
+          "success": 0.046875,
+          "mae": 15.62335193157196,
+          "blocked": 0.125,
+          "episodes": 35200,
+          "seconds": 1.615125
+        },
+        {
+          "success": 0.02734375,
+          "mae": 15.642049908638,
+          "blocked": 0.12109375,
+          "episodes": 38400,
+          "seconds": 1.74339
+        },
+        {
+          "success": 0.00390625,
+          "mae": 16.5159672498703,
+          "blocked": 0.08203125,
+          "episodes": 41600,
+          "seconds": 1.874765
+        },
+        {
+          "success": 0.0234375,
+          "mae": 14.87376093864441,
+          "blocked": 0.07421875,
+          "episodes": 44800,
+          "seconds": 2.00173
+        },
+        {
+          "success": 0.0078125,
+          "mae": 16.40208214521408,
+          "blocked": 0.08203125,
+          "episodes": 48000,
+          "seconds": 2.129762
+        },
+        {
+          "success": 0.01171875,
+          "mae": 14.827924966812134,
+          "blocked": 0.0703125,
+          "episodes": 51200,
+          "seconds": 2.25583
+        },
+        {
+          "success": 0.0859375,
+          "mae": 11.777021735906601,
+          "blocked": 0.06640625,
+          "episodes": 54400,
+          "seconds": 2.390474
+        },
+        {
+          "success": 0.0625,
+          "mae": 10.871399939060211,
+          "blocked": 0.015625,
+          "episodes": 57600,
+          "seconds": 2.515445
+        },
+        {
+          "success": 0.046875,
+          "mae": 11.39366328716278,
+          "blocked": 0.08203125,
+          "episodes": 60800,
+          "seconds": 2.654446
+        },
+        {
+          "success": 0.046875,
+          "mae": 11.290348321199417,
+          "blocked": 0.05859375,
+          "episodes": 64000,
+          "seconds": 2.782502
+        },
+        {
+          "success": 0.01171875,
+          "mae": 11.702460795640945,
+          "blocked": 0.015625,
+          "episodes": 67200,
+          "seconds": 2.9181
+        },
+        {
+          "success": 0.125,
+          "mae": 10.830990970134735,
+          "blocked": 0.0078125,
+          "episodes": 70400,
+          "seconds": 3.04558
+        },
+        {
+          "success": 0.12109375,
+          "mae": 10.510675609111786,
+          "blocked": 0.0234375,
+          "episodes": 73600,
+          "seconds": 3.179071
+        },
+        {
+          "success": 0.1953125,
+          "mae": 9.543296694755554,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.309437
+        },
+        {
+          "success": 0.12890625,
+          "mae": 9.880810976028442,
+          "blocked": 0.02734375,
+          "episodes": 80000,
+          "seconds": 3.437562
+        },
+        {
+          "success": 0.17578125,
+          "mae": 9.646837413311005,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 3.568636
+        },
+        {
+          "success": 0.12890625,
+          "mae": 9.034112095832825,
+          "blocked": 0.0078125,
+          "episodes": 86400,
+          "seconds": 3.695664
+        },
+        {
+          "success": 0.26953125,
+          "mae": 8.176684379577637,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 3.82486
+        },
+        {
+          "success": 0.31640625,
+          "mae": 6.7427292466163635,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 3.954756
+        },
+        {
+          "success": 0.3671875,
+          "mae": 6.932349503040314,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.083414
+        },
+        {
+          "success": 0.29296875,
+          "mae": 7.062818109989166,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.20936
+        },
+        {
+          "success": 0.3203125,
+          "mae": 6.881047785282135,
+          "blocked": 0.00390625,
+          "episodes": 102400,
+          "seconds": 4.333088
+        },
+        {
+          "success": 0.55078125,
+          "mae": 5.131030082702637,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.464725
+        },
+        {
+          "success": 0.453125,
+          "mae": 5.697004124522209,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.593082
+        },
+        {
+          "success": 0.57421875,
+          "mae": 4.879435151815414,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 4.722533
+        },
+        {
+          "success": 0.55078125,
+          "mae": 4.9699567258358,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 4.859478
+        },
+        {
+          "success": 0.64453125,
+          "mae": 4.639197885990143,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 4.99219
+        },
+        {
+          "success": 0.703125,
+          "mae": 4.2890846729278564,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.128329
+        },
+        {
+          "success": 0.703125,
+          "mae": 4.4097959995269775,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.256608
+        },
+        {
+          "success": 0.65625,
+          "mae": 4.619433730840683,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.38417
+        },
+        {
+          "success": 0.59375,
+          "mae": 4.773822799324989,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.512941
+        },
+        {
+          "success": 0.67578125,
+          "mae": 4.220834374427795,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 5.635212
+        },
+        {
+          "success": 0.78515625,
+          "mae": 3.624316304922104,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 5.76315
+        },
+        {
+          "success": 0.6640625,
+          "mae": 4.492618888616562,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 5.896406
+        },
+        {
+          "success": 0.7734375,
+          "mae": 3.928655758500099,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.036692
+        },
+        {
+          "success": 0.6953125,
+          "mae": 4.147292301058769,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.185188
+        },
+        {
+          "success": 0.84765625,
+          "mae": 3.0048122629523277,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.323497
+        },
+        {
+          "success": 0.7421875,
+          "mae": 3.964541107416153,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.461586
+        },
+        {
+          "success": 0.828125,
+          "mae": 3.5027042031288147,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.604757
+        },
+        {
+          "success": 0.8828125,
+          "mae": 3.1620554625988007,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 6.737032
+        },
+        {
+          "success": 0.83203125,
+          "mae": 3.327871486544609,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 6.873522
+        },
+        {
+          "success": 0.83984375,
+          "mae": 3.3515214920043945,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.010484
+        },
+        {
+          "success": 0.9140625,
+          "mae": 3.001147136092186,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.153254
+        },
+        {
+          "success": 0.8359375,
+          "mae": 3.3968791365623474,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.293953
+        },
+        {
+          "success": 0.8984375,
+          "mae": 2.9885515570640564,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.438409
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.7413710951805115,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.617321
+        },
+        {
+          "success": 0.8984375,
+          "mae": 2.877039462327957,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 7.835398
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.605772577226162,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 7.969924
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.534857951104641,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.104586
+        },
+        {
+          "success": 0.94921875,
+          "mae": 2.6996752247214317,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.248703
+        },
+        {
+          "success": 0.96484375,
+          "mae": 2.1615177392959595,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.382305
+        },
+        {
+          "success": 0.96875,
+          "mae": 2.617788687348366,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.518735
+        },
+        {
+          "success": 0.9765625,
+          "mae": 2.462374046444893,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.661617
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.453906275331974,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 8.834224
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.3120222613215446,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 8.976301
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.3348595947027206,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.127801
+        },
+        {
+          "success": 0.9765625,
+          "mae": 2.2398535162210464,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.279605
+        },
+        {
+          "success": 0.9765625,
+          "mae": 2.3342929780483246,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.421005
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.8079016357660294,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.580644
+        },
+        {
+          "success": 0.96875,
+          "mae": 2.2274788469076157,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 9.786061
+        },
+        {
+          "success": 0.984375,
+          "mae": 2.0303409546613693,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.046466
+        },
+        {
+          "success": 0.9765625,
+          "mae": 2.0394042134284973,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.198394
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.967812329530716,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.339969
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.7261525616049767,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.490787
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.9208591431379318,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.631945
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.8346652388572693,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.759929
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.6890224069356918,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.894187
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.6374681144952774,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.028562
+        },
+        {
+          "success": 0.98828125,
+          "mae": 1.5830837190151215,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.162458
+        },
+        {
+          "success": 0.98828125,
+          "mae": 1.5259204432368279,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.291187
+        },
+        {
+          "success": 0.9921875,
+          "mae": 1.4648358337581158,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.417514
+        },
+        {
+          "success": 0.98828125,
+          "mae": 1.5176533721387386,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.546395
+        },
+        {
+          "success": 0.9921875,
+          "mae": 1.4650389552116394,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 11.688301
+        },
+        {
+          "success": 0.98828125,
+          "mae": 1.42142903059721,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.813139
+        }
+      ]
+    },
+    {
+      "id": "relabel",
+      "seed": 47,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 65.56711196899414,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.0390625,
+          "mae": 16.752348840236664,
+          "blocked": 0.00390625,
+          "episodes": 3200,
+          "seconds": 0.14828
+        },
+        {
+          "success": 0.30078125,
+          "mae": 8.537573367357254,
+          "blocked": 0.0,
+          "episodes": 6400,
+          "seconds": 0.297218
+        },
+        {
+          "success": 0.59765625,
+          "mae": 5.369413644075394,
+          "blocked": 0.0,
+          "episodes": 9600,
+          "seconds": 0.503555
+        },
+        {
+          "success": 0.5703125,
+          "mae": 5.663874000310898,
+          "blocked": 0.0,
+          "episodes": 12800,
+          "seconds": 0.67815
+        },
+        {
+          "success": 0.65234375,
+          "mae": 4.535415768623352,
+          "blocked": 0.0,
+          "episodes": 16000,
+          "seconds": 0.823923
+        },
+        {
+          "success": 0.67578125,
+          "mae": 4.850631952285767,
+          "blocked": 0.0,
+          "episodes": 19200,
+          "seconds": 0.971019
+        },
+        {
+          "success": 0.62890625,
+          "mae": 4.640220105648041,
+          "blocked": 0.0,
+          "episodes": 22400,
+          "seconds": 1.108379
+        },
+        {
+          "success": 0.69140625,
+          "mae": 4.388231784105301,
+          "blocked": 0.0,
+          "episodes": 25600,
+          "seconds": 1.245678
+        },
+        {
+          "success": 0.71484375,
+          "mae": 4.249715805053711,
+          "blocked": 0.0,
+          "episodes": 28800,
+          "seconds": 1.379745
+        },
+        {
+          "success": 0.72265625,
+          "mae": 3.9643466472625732,
+          "blocked": 0.0,
+          "episodes": 32000,
+          "seconds": 1.519173
+        },
+        {
+          "success": 0.7890625,
+          "mae": 3.8691315799951553,
+          "blocked": 0.0,
+          "episodes": 35200,
+          "seconds": 1.655651
+        },
+        {
+          "success": 0.84375,
+          "mae": 3.3049270510673523,
+          "blocked": 0.0,
+          "episodes": 38400,
+          "seconds": 1.796698
+        },
+        {
+          "success": 0.83203125,
+          "mae": 3.2548602670431137,
+          "blocked": 0.0,
+          "episodes": 41600,
+          "seconds": 1.936493
+        },
+        {
+          "success": 0.80859375,
+          "mae": 3.4618742763996124,
+          "blocked": 0.0,
+          "episodes": 44800,
+          "seconds": 2.073088
+        },
+        {
+          "success": 0.84765625,
+          "mae": 3.1385041773319244,
+          "blocked": 0.0,
+          "episodes": 48000,
+          "seconds": 2.248395
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.838807553052902,
+          "blocked": 0.0,
+          "episodes": 51200,
+          "seconds": 2.412644
+        },
+        {
+          "success": 0.88671875,
+          "mae": 2.789154276251793,
+          "blocked": 0.0,
+          "episodes": 54400,
+          "seconds": 2.549451
+        },
+        {
+          "success": 0.94921875,
+          "mae": 2.7370933443307877,
+          "blocked": 0.0,
+          "episodes": 57600,
+          "seconds": 2.684843
+        },
+        {
+          "success": 0.95703125,
+          "mae": 2.5690410286188126,
+          "blocked": 0.0,
+          "episodes": 60800,
+          "seconds": 2.820067
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.4509496986865997,
+          "blocked": 0.0,
+          "episodes": 64000,
+          "seconds": 2.960864
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.2856730967760086,
+          "blocked": 0.0,
+          "episodes": 67200,
+          "seconds": 3.100888
+        },
+        {
+          "success": 0.98046875,
+          "mae": 2.6230376213788986,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 3.246282
+        },
+        {
+          "success": 0.9609375,
+          "mae": 2.1424192935228348,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.38544
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.2161904722452164,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.523046
+        },
+        {
+          "success": 0.96875,
+          "mae": 2.1426737308502197,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 3.661818
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.324943244457245,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 3.804937
+        },
+        {
+          "success": 0.9765625,
+          "mae": 2.166377380490303,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 3.945125
+        },
+        {
+          "success": 0.95703125,
+          "mae": 2.026791498064995,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 4.08505
+        },
+        {
+          "success": 0.96484375,
+          "mae": 1.9957875832915306,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.227419
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.9955560564994812,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.365534
+        },
+        {
+          "success": 0.96484375,
+          "mae": 1.8662052229046822,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.501775
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.7274603247642517,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.643504
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.840776577591896,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.777927
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6384905204176903,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.914569
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7091240733861923,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 5.050669
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.7751233652234077,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.184802
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.8166851252317429,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.322638
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.6817077994346619,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.461599
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.7331648617982864,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.596928
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.9902762025594711,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.734842
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.68283861130476,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.87138
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6509873792529106,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 6.007323
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5712864696979523,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.145298
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.6962748020887375,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.281896
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5286292880773544,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.425206
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6676999628543854,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.584863
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5593203715980053,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.734316
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5572190284729004,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.875696
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6242951154708862,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 7.021285
+        },
+        {
+          "success": 0.97265625,
+          "mae": 1.5832062810659409,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.161156
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.6713647171854973,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.300173
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5463256277143955,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.444762
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.5323420986533165,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.594531
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.4916985295712948,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.739817
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.6477974131703377,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.877648
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.507909782230854,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 8.02052
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.479096058756113,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 8.169049
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.52035066857934,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.323658
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5806615352630615,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.467199
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.4449063688516617,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.59938
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5526127070188522,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.74821
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.5386654995381832,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.895304
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5095836482942104,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 9.047343
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5010710805654526,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.21206
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3264072127640247,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.355281
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3409120962023735,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.505624
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3459390960633755,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.663345
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3303974643349648,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.814541
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3629643246531487,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.959831
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4362414367496967,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 10.117458
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.368517428636551,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.317553
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.309185940772295,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.467031
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.354957465082407,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.620644
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3666323386132717,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.779256
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2863113544881344,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.922971
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.266886480152607,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 11.070767
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2976092286407948,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 11.216232
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.283568050712347,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 11.363203
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.300077885389328,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.508581
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.265609823167324,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.647259
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2526612728834152,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.786508
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3176973909139633,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.921582
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2510976754128933,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 12.087098
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2359630316495895,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 12.22053
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "seed": 59,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 65.25214910507202,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.00390625,
+          "mae": 23.728300631046295,
+          "blocked": 0.265625,
+          "episodes": 3200,
+          "seconds": 0.124464
+        },
+        {
+          "success": 0.00390625,
+          "mae": 23.55387806892395,
+          "blocked": 0.25,
+          "episodes": 6400,
+          "seconds": 0.248229
+        },
+        {
+          "success": 0.0,
+          "mae": 21.802911162376404,
+          "blocked": 0.265625,
+          "episodes": 9600,
+          "seconds": 0.376656
+        },
+        {
+          "success": 0.0,
+          "mae": 22.123321890830994,
+          "blocked": 0.1875,
+          "episodes": 12800,
+          "seconds": 0.49994
+        },
+        {
+          "success": 0.01953125,
+          "mae": 19.7384774684906,
+          "blocked": 0.20703125,
+          "episodes": 16000,
+          "seconds": 0.624676
+        },
+        {
+          "success": 0.00390625,
+          "mae": 20.534364879131317,
+          "blocked": 0.16796875,
+          "episodes": 19200,
+          "seconds": 0.751685
+        },
+        {
+          "success": 0.0,
+          "mae": 20.535211265087128,
+          "blocked": 0.17578125,
+          "episodes": 22400,
+          "seconds": 0.881116
+        },
+        {
+          "success": 0.0078125,
+          "mae": 18.912911415100098,
+          "blocked": 0.1640625,
+          "episodes": 25600,
+          "seconds": 1.011893
+        },
+        {
+          "success": 0.0,
+          "mae": 22.347481548786163,
+          "blocked": 0.16796875,
+          "episodes": 28800,
+          "seconds": 1.139148
+        },
+        {
+          "success": 0.01171875,
+          "mae": 18.575111031532288,
+          "blocked": 0.1640625,
+          "episodes": 32000,
+          "seconds": 1.265516
+        },
+        {
+          "success": 0.0234375,
+          "mae": 18.944498896598816,
+          "blocked": 0.16796875,
+          "episodes": 35200,
+          "seconds": 1.388282
+        },
+        {
+          "success": 0.03125,
+          "mae": 15.895727276802063,
+          "blocked": 0.1484375,
+          "episodes": 38400,
+          "seconds": 1.517636
+        },
+        {
+          "success": 0.015625,
+          "mae": 16.87842607498169,
+          "blocked": 0.16796875,
+          "episodes": 41600,
+          "seconds": 1.648724
+        },
+        {
+          "success": 0.015625,
+          "mae": 13.922746479511261,
+          "blocked": 0.0703125,
+          "episodes": 44800,
+          "seconds": 1.77809
+        },
+        {
+          "success": 0.015625,
+          "mae": 14.004917442798615,
+          "blocked": 0.0703125,
+          "episodes": 48000,
+          "seconds": 1.920265
+        },
+        {
+          "success": 0.0703125,
+          "mae": 12.328341603279114,
+          "blocked": 0.07421875,
+          "episodes": 51200,
+          "seconds": 2.046787
+        },
+        {
+          "success": 0.04296875,
+          "mae": 12.84852921962738,
+          "blocked": 0.09765625,
+          "episodes": 54400,
+          "seconds": 2.178406
+        },
+        {
+          "success": 0.0625,
+          "mae": 13.204190135002136,
+          "blocked": 0.1015625,
+          "episodes": 57600,
+          "seconds": 2.309015
+        },
+        {
+          "success": 0.0703125,
+          "mae": 11.24788522720337,
+          "blocked": 0.02734375,
+          "episodes": 60800,
+          "seconds": 2.438963
+        },
+        {
+          "success": 0.0625,
+          "mae": 10.31225323677063,
+          "blocked": 0.0390625,
+          "episodes": 64000,
+          "seconds": 2.571694
+        },
+        {
+          "success": 0.1171875,
+          "mae": 9.708244353532791,
+          "blocked": 0.02734375,
+          "episodes": 67200,
+          "seconds": 2.705161
+        },
+        {
+          "success": 0.15234375,
+          "mae": 9.672398865222931,
+          "blocked": 0.0078125,
+          "episodes": 70400,
+          "seconds": 2.839143
+        },
+        {
+          "success": 0.1171875,
+          "mae": 9.47762131690979,
+          "blocked": 0.00390625,
+          "episodes": 73600,
+          "seconds": 2.97159
+        },
+        {
+          "success": 0.08984375,
+          "mae": 10.641691088676453,
+          "blocked": 0.0390625,
+          "episodes": 76800,
+          "seconds": 3.104673
+        },
+        {
+          "success": 0.140625,
+          "mae": 9.088139981031418,
+          "blocked": 0.0078125,
+          "episodes": 80000,
+          "seconds": 3.236547
+        },
+        {
+          "success": 0.2265625,
+          "mae": 7.568086683750153,
+          "blocked": 0.00390625,
+          "episodes": 83200,
+          "seconds": 3.36664
+        },
+        {
+          "success": 0.4140625,
+          "mae": 6.445006281137466,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 3.500613
+        },
+        {
+          "success": 0.2890625,
+          "mae": 7.68745094537735,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 3.629413
+        },
+        {
+          "success": 0.3359375,
+          "mae": 7.03919529914856,
+          "blocked": 0.00390625,
+          "episodes": 92800,
+          "seconds": 3.762823
+        },
+        {
+          "success": 0.3203125,
+          "mae": 6.684421747922897,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 3.900561
+        },
+        {
+          "success": 0.55859375,
+          "mae": 5.351210385560989,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.03015
+        },
+        {
+          "success": 0.30859375,
+          "mae": 6.9502294063568115,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.160202
+        },
+        {
+          "success": 0.3984375,
+          "mae": 6.875207275152206,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.291392
+        },
+        {
+          "success": 0.33984375,
+          "mae": 6.56653568148613,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.419161
+        },
+        {
+          "success": 0.48046875,
+          "mae": 6.020516902208328,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 4.558842
+        },
+        {
+          "success": 0.609375,
+          "mae": 4.962313920259476,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 4.693274
+        },
+        {
+          "success": 0.55859375,
+          "mae": 5.527002364397049,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 4.828735
+        },
+        {
+          "success": 0.5546875,
+          "mae": 5.437031760811806,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 4.961404
+        },
+        {
+          "success": 0.62890625,
+          "mae": 4.659115523099899,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.095256
+        },
+        {
+          "success": 0.61328125,
+          "mae": 4.801765084266663,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.227394
+        },
+        {
+          "success": 0.5078125,
+          "mae": 5.4801445454359055,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.364268
+        },
+        {
+          "success": 0.69140625,
+          "mae": 4.281863570213318,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 5.496435
+        },
+        {
+          "success": 0.66796875,
+          "mae": 4.396422207355499,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 5.629292
+        },
+        {
+          "success": 0.43359375,
+          "mae": 5.632655322551727,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 5.757307
+        },
+        {
+          "success": 0.3515625,
+          "mae": 6.363964080810547,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 5.885329
+        },
+        {
+          "success": 0.46875,
+          "mae": 5.771437287330627,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.024163
+        },
+        {
+          "success": 0.59375,
+          "mae": 4.904788359999657,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.156169
+        },
+        {
+          "success": 0.53515625,
+          "mae": 5.156246200203896,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.285495
+        },
+        {
+          "success": 0.78125,
+          "mae": 3.9307966828346252,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.430624
+        },
+        {
+          "success": 0.796875,
+          "mae": 3.863999620079994,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 6.578636
+        },
+        {
+          "success": 0.796875,
+          "mae": 3.7019211798906326,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 6.728143
+        },
+        {
+          "success": 0.7109375,
+          "mae": 4.219147935509682,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 6.883737
+        },
+        {
+          "success": 0.80078125,
+          "mae": 3.7762440741062164,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.019639
+        },
+        {
+          "success": 0.80078125,
+          "mae": 3.6027073860168457,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.152676
+        },
+        {
+          "success": 0.83203125,
+          "mae": 3.604385629296303,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.291732
+        },
+        {
+          "success": 0.80859375,
+          "mae": 3.5171009600162506,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.428726
+        },
+        {
+          "success": 0.84765625,
+          "mae": 3.254782408475876,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 7.5618
+        },
+        {
+          "success": 0.87109375,
+          "mae": 3.2321490347385406,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 7.695577
+        },
+        {
+          "success": 0.87890625,
+          "mae": 3.2858576625585556,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 7.828577
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.724714018404484,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 7.963553
+        },
+        {
+          "success": 0.8828125,
+          "mae": 2.908085659146309,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.094337
+        },
+        {
+          "success": 0.89453125,
+          "mae": 3.0959561467170715,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.230408
+        },
+        {
+          "success": 0.8515625,
+          "mae": 2.9503285884857178,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.373593
+        },
+        {
+          "success": 0.8828125,
+          "mae": 3.0772313475608826,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 8.51355
+        },
+        {
+          "success": 0.8671875,
+          "mae": 3.4135568886995316,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 8.648405
+        },
+        {
+          "success": 0.91015625,
+          "mae": 2.8403624892234802,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 8.792308
+        },
+        {
+          "success": 0.875,
+          "mae": 3.0089981853961945,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 8.920028
+        },
+        {
+          "success": 0.89453125,
+          "mae": 2.964632958173752,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.046143
+        },
+        {
+          "success": 0.91796875,
+          "mae": 2.64601968228817,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.174467
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.8062768280506134,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 9.30161
+        },
+        {
+          "success": 0.9296875,
+          "mae": 2.5485608726739883,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 9.430002
+        },
+        {
+          "success": 0.91015625,
+          "mae": 2.3961924016475677,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 9.56169
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.3781949654221535,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 9.693612
+        },
+        {
+          "success": 0.94140625,
+          "mae": 2.353300526738167,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 9.824535
+        },
+        {
+          "success": 0.93359375,
+          "mae": 2.3662518709897995,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 9.950214
+        },
+        {
+          "success": 0.91015625,
+          "mae": 2.620805986225605,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.077278
+        },
+        {
+          "success": 0.92578125,
+          "mae": 2.199612371623516,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.208404
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.348763681948185,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 10.334647
+        },
+        {
+          "success": 0.9140625,
+          "mae": 2.438685856759548,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 10.472323
+        },
+        {
+          "success": 0.94140625,
+          "mae": 2.232924848794937,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 10.598703
+        },
+        {
+          "success": 0.94140625,
+          "mae": 2.3924991488456726,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 10.731502
+        },
+        {
+          "success": 0.9375,
+          "mae": 2.047105133533478,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 10.862286
+        },
+        {
+          "success": 0.9453125,
+          "mae": 1.9721923395991325,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 10.99785
+        },
+        {
+          "success": 0.953125,
+          "mae": 1.9585393369197845,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.136832
+        }
+      ]
+    },
+    {
+      "id": "relabel",
+      "seed": 59,
+      "curve": [
+        {
+          "success": 0.0,
+          "mae": 65.25214910507202,
+          "blocked": 0.0,
+          "episodes": 0,
+          "seconds": 0.0
+        },
+        {
+          "success": 0.03125,
+          "mae": 14.619530737400055,
+          "blocked": 0.0078125,
+          "episodes": 3200,
+          "seconds": 0.136876
+        },
+        {
+          "success": 0.35546875,
+          "mae": 7.578840851783752,
+          "blocked": 0.0,
+          "episodes": 6400,
+          "seconds": 0.273577
+        },
+        {
+          "success": 0.5703125,
+          "mae": 5.527487024664879,
+          "blocked": 0.0,
+          "episodes": 9600,
+          "seconds": 0.409543
+        },
+        {
+          "success": 0.54296875,
+          "mae": 5.631373077630997,
+          "blocked": 0.0,
+          "episodes": 12800,
+          "seconds": 0.543482
+        },
+        {
+          "success": 0.60546875,
+          "mae": 5.01357764005661,
+          "blocked": 0.0,
+          "episodes": 16000,
+          "seconds": 0.68119
+        },
+        {
+          "success": 0.5625,
+          "mae": 5.289752408862114,
+          "blocked": 0.0,
+          "episodes": 19200,
+          "seconds": 0.814981
+        },
+        {
+          "success": 0.55859375,
+          "mae": 5.355578660964966,
+          "blocked": 0.0,
+          "episodes": 22400,
+          "seconds": 0.956531
+        },
+        {
+          "success": 0.56640625,
+          "mae": 5.0310395658016205,
+          "blocked": 0.0,
+          "episodes": 25600,
+          "seconds": 1.09122
+        },
+        {
+          "success": 0.70703125,
+          "mae": 4.302616789937019,
+          "blocked": 0.0,
+          "episodes": 28800,
+          "seconds": 1.227607
+        },
+        {
+          "success": 0.859375,
+          "mae": 3.4415870904922485,
+          "blocked": 0.0,
+          "episodes": 32000,
+          "seconds": 1.3669
+        },
+        {
+          "success": 0.7421875,
+          "mae": 4.0778569877147675,
+          "blocked": 0.0,
+          "episodes": 35200,
+          "seconds": 1.496171
+        },
+        {
+          "success": 0.89453125,
+          "mae": 3.2130442559719086,
+          "blocked": 0.0,
+          "episodes": 38400,
+          "seconds": 1.633034
+        },
+        {
+          "success": 0.875,
+          "mae": 3.0002405866980553,
+          "blocked": 0.0,
+          "episodes": 41600,
+          "seconds": 1.770851
+        },
+        {
+          "success": 0.90234375,
+          "mae": 3.036307916045189,
+          "blocked": 0.0,
+          "episodes": 44800,
+          "seconds": 1.920829
+        },
+        {
+          "success": 0.91796875,
+          "mae": 2.789275161921978,
+          "blocked": 0.0,
+          "episodes": 48000,
+          "seconds": 2.069769
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.9770055785775185,
+          "blocked": 0.0,
+          "episodes": 51200,
+          "seconds": 2.214623
+        },
+        {
+          "success": 0.9453125,
+          "mae": 2.632327750325203,
+          "blocked": 0.0,
+          "episodes": 54400,
+          "seconds": 2.361686
+        },
+        {
+          "success": 0.921875,
+          "mae": 2.766253799200058,
+          "blocked": 0.0,
+          "episodes": 57600,
+          "seconds": 2.504112
+        },
+        {
+          "success": 0.9296875,
+          "mae": 2.7782462537288666,
+          "blocked": 0.0,
+          "episodes": 60800,
+          "seconds": 2.644518
+        },
+        {
+          "success": 0.95703125,
+          "mae": 2.3321814835071564,
+          "blocked": 0.0,
+          "episodes": 64000,
+          "seconds": 2.781993
+        },
+        {
+          "success": 0.96484375,
+          "mae": 2.3270471021533012,
+          "blocked": 0.0,
+          "episodes": 67200,
+          "seconds": 2.913536
+        },
+        {
+          "success": 0.9609375,
+          "mae": 2.3880496621131897,
+          "blocked": 0.0,
+          "episodes": 70400,
+          "seconds": 3.051458
+        },
+        {
+          "success": 0.953125,
+          "mae": 2.492109313607216,
+          "blocked": 0.0,
+          "episodes": 73600,
+          "seconds": 3.188483
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.2268684580922127,
+          "blocked": 0.0,
+          "episodes": 76800,
+          "seconds": 3.341601
+        },
+        {
+          "success": 0.97265625,
+          "mae": 2.0033471286296844,
+          "blocked": 0.0,
+          "episodes": 80000,
+          "seconds": 3.485591
+        },
+        {
+          "success": 0.96875,
+          "mae": 2.442971244454384,
+          "blocked": 0.0,
+          "episodes": 83200,
+          "seconds": 3.622701
+        },
+        {
+          "success": 0.96484375,
+          "mae": 2.0010627806186676,
+          "blocked": 0.0,
+          "episodes": 86400,
+          "seconds": 3.764715
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.879590004682541,
+          "blocked": 0.0,
+          "episodes": 89600,
+          "seconds": 3.901404
+        },
+        {
+          "success": 0.98046875,
+          "mae": 2.0019065588712692,
+          "blocked": 0.0,
+          "episodes": 92800,
+          "seconds": 4.045223
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.673983782529831,
+          "blocked": 0.0,
+          "episodes": 96000,
+          "seconds": 4.183904
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.8137384206056595,
+          "blocked": 0.0,
+          "episodes": 99200,
+          "seconds": 4.328733
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7021596431732178,
+          "blocked": 0.0,
+          "episodes": 102400,
+          "seconds": 4.467448
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.9147735089063644,
+          "blocked": 0.0,
+          "episodes": 105600,
+          "seconds": 4.603117
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.6338584944605827,
+          "blocked": 0.0,
+          "episodes": 108800,
+          "seconds": 4.738475
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.7984891310334206,
+          "blocked": 0.0,
+          "episodes": 112000,
+          "seconds": 4.877325
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.739243045449257,
+          "blocked": 0.0,
+          "episodes": 115200,
+          "seconds": 5.031424
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7641223967075348,
+          "blocked": 0.0,
+          "episodes": 118400,
+          "seconds": 5.172907
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5261936001479626,
+          "blocked": 0.0,
+          "episodes": 121600,
+          "seconds": 5.30978
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5771297737956047,
+          "blocked": 0.0,
+          "episodes": 124800,
+          "seconds": 5.447436
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4987904578447342,
+          "blocked": 0.0,
+          "episodes": 128000,
+          "seconds": 5.598082
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5397444367408752,
+          "blocked": 0.0,
+          "episodes": 131200,
+          "seconds": 5.740632
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.530485600233078,
+          "blocked": 0.0,
+          "episodes": 134400,
+          "seconds": 5.880766
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.504833810031414,
+          "blocked": 0.0,
+          "episodes": 137600,
+          "seconds": 6.021637
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.466733030974865,
+          "blocked": 0.0,
+          "episodes": 140800,
+          "seconds": 6.164057
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5433844178915024,
+          "blocked": 0.0,
+          "episodes": 144000,
+          "seconds": 6.304161
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.654510572552681,
+          "blocked": 0.0,
+          "episodes": 147200,
+          "seconds": 6.447446
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.462679449468851,
+          "blocked": 0.0,
+          "episodes": 150400,
+          "seconds": 6.595471
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.6317617148160934,
+          "blocked": 0.0,
+          "episodes": 153600,
+          "seconds": 6.737293
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4662332832813263,
+          "blocked": 0.0,
+          "episodes": 156800,
+          "seconds": 6.884374
+        },
+        {
+          "success": 0.9765625,
+          "mae": 1.394955813884735,
+          "blocked": 0.0,
+          "episodes": 160000,
+          "seconds": 7.02546
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.520213671028614,
+          "blocked": 0.0,
+          "episodes": 163200,
+          "seconds": 7.177792
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3503668829798698,
+          "blocked": 0.0,
+          "episodes": 166400,
+          "seconds": 7.327198
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.5577690675854683,
+          "blocked": 0.0,
+          "episodes": 169600,
+          "seconds": 7.475711
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4591673389077187,
+          "blocked": 0.0,
+          "episodes": 172800,
+          "seconds": 7.616143
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.461769174784422,
+          "blocked": 0.0,
+          "episodes": 176000,
+          "seconds": 7.753946
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.421908289194107,
+          "blocked": 0.0,
+          "episodes": 179200,
+          "seconds": 7.891319
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3665877282619476,
+          "blocked": 0.0,
+          "episodes": 182400,
+          "seconds": 8.029504
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.3073302805423737,
+          "blocked": 0.0,
+          "episodes": 185600,
+          "seconds": 8.172806
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.4202503487467766,
+          "blocked": 0.0,
+          "episodes": 188800,
+          "seconds": 8.315061
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.4681747183203697,
+          "blocked": 0.0,
+          "episodes": 192000,
+          "seconds": 8.456545
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.7338849604129791,
+          "blocked": 0.0,
+          "episodes": 195200,
+          "seconds": 8.594679
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.329871080815792,
+          "blocked": 0.0,
+          "episodes": 198400,
+          "seconds": 8.731268
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.313392911106348,
+          "blocked": 0.0,
+          "episodes": 201600,
+          "seconds": 8.878837
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2921860441565514,
+          "blocked": 0.0,
+          "episodes": 204800,
+          "seconds": 9.026752
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3761984184384346,
+          "blocked": 0.0,
+          "episodes": 208000,
+          "seconds": 9.173333
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3255386613309383,
+          "blocked": 0.0,
+          "episodes": 211200,
+          "seconds": 9.318634
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.31733026355505,
+          "blocked": 0.0,
+          "episodes": 214400,
+          "seconds": 9.458868
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2552179396152496,
+          "blocked": 0.0,
+          "episodes": 217600,
+          "seconds": 9.601753
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2605320662260056,
+          "blocked": 0.0,
+          "episodes": 220800,
+          "seconds": 9.737921
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2165701016783714,
+          "blocked": 0.0,
+          "episodes": 224000,
+          "seconds": 9.875288
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.3495760038495064,
+          "blocked": 0.0,
+          "episodes": 227200,
+          "seconds": 10.008096
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.223928201943636,
+          "blocked": 0.0,
+          "episodes": 230400,
+          "seconds": 10.150022
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2177754193544388,
+          "blocked": 0.0,
+          "episodes": 233600,
+          "seconds": 10.305624
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.2402783147990704,
+          "blocked": 0.0,
+          "episodes": 236800,
+          "seconds": 10.444803
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.2505855411291122,
+          "blocked": 0.0,
+          "episodes": 240000,
+          "seconds": 10.579276
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1586230248212814,
+          "blocked": 0.0,
+          "episodes": 243200,
+          "seconds": 10.713519
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1810949072241783,
+          "blocked": 0.0,
+          "episodes": 246400,
+          "seconds": 10.850722
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1854431591928005,
+          "blocked": 0.0,
+          "episodes": 249600,
+          "seconds": 10.990312
+        },
+        {
+          "success": 0.984375,
+          "mae": 1.1801288463175297,
+          "blocked": 0.0,
+          "episodes": 252800,
+          "seconds": 11.149811
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1670325882732868,
+          "blocked": 0.0,
+          "episodes": 256000,
+          "seconds": 11.287697
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1391710489988327,
+          "blocked": 0.0,
+          "episodes": 259200,
+          "seconds": 11.426035
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1587820947170258,
+          "blocked": 0.0,
+          "episodes": 262400,
+          "seconds": 11.563913
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.190047711133957,
+          "blocked": 0.0,
+          "episodes": 265600,
+          "seconds": 11.70421
+        },
+        {
+          "success": 0.98046875,
+          "mae": 1.1341583915054798,
+          "blocked": 0.0,
+          "episodes": 268800,
+          "seconds": 11.844382
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "id": "original",
+      "success": 0.90625,
+      "lo": 0.8046875,
+      "hi": 0.98828125,
+      "mae": 2.4621792137622833,
+      "seconds": 11.759718,
+      "hits": 4,
+      "reachEpisodes": 176000.0,
+      "reachSeconds": 7.2974725
+    },
+    {
+      "id": "relabel",
+      "success": 0.984375,
+      "lo": 0.98046875,
+      "hi": 0.984375,
+      "mae": 1.1098820716142654,
+      "seconds": 12.263016,
+      "hits": 5,
+      "reachEpisodes": 38400,
+      "reachSeconds": 1.94422
+    }
+  ],
+  "notes": [
+    "Hit rates after 115,200 attempts per method — Original goal 48.0% · Goal relabeling 98.0%. Both networks then followed the same schedule for reducing the learning rate and the size of the random perturbations.",
+    "Every attempt starts from the same pose. The network issues five commands at once, and the servos execute them over one simulated second. Both networks in each pair start with identical weights.",
+    "Each update uses 32 targets and two attempts per target with equal and opposite perturbations. Both methods use the same targets, random numbers, network size and number of attempts.",
+    "We evaluate both models every 3,200 attempts. The hit rate must reach at least 80% in three consecutive evaluations. We record the first of those three as the point when the model reached the threshold.",
+    "Timing includes physics simulation and weight updates during training on the NVIDIA GeForce RTX 3090. It excludes target generation, warm-up, evaluation, rendering and recording.",
+    "The test measures how accurately the arm reaches a point from a fixed starting pose. It does not assess transfer to a different physics model, holding an object, or following an arbitrary path."
+  ],
+  "primary": [
+    {
+      "id": "original",
+      "success": 0.48046875,
+      "lo": 0.20703125,
+      "hi": 0.609375,
+      "mae": 5.79458549618721,
+      "seconds": 4.859478,
+      "hits": 0,
+      "reachEpisodes": null,
+      "reachSeconds": null
+    },
+    {
+      "id": "relabel",
+      "success": 0.98046875,
+      "lo": 0.9765625,
+      "hi": 0.98046875,
+      "mae": 1.636870950460434,
+      "seconds": 5.184802,
+      "hits": 5,
+      "reachEpisodes": 38400,
+      "reachSeconds": 1.94422
+    }
+  ],
+  "primaryEpisodes": 115200
+}
